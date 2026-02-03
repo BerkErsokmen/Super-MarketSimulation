@@ -1,0 +1,2108 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 65536 bytes for Failed to commit metaspace.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (virtualSpaceNode.cpp:110), pid=3552, tid=10292
+#
+# JRE version: OpenJDK Runtime Environment Temurin-17.0.10+7 (17.0.10+7) (build 17.0.10+7)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-17.0.10+7 (17.0.10+7, mixed mode, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-modules=ALL-SYSTEM --add-exports=java.base/jdk.internal.ref=ALL-UNNAMED --add-exports=java.base/java.lang=ALL-UNNAMED --add-exports=java.xml/com.sun.org.apache.xpath.internal=ALL-UNNAMED --add-exports=java.xml/com.sun.org.apache.xpath.internal.objects=ALL-UNNAMED --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/sun.java2d=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -XX:+ShowCodeDetailsInExceptionMessages repast.simphony.runtime.RepastMain C:\Users\Boss\eclipse-workspace\superMarketSimulation/superMarketSimulation.rs
+
+Host: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz, 8 cores, 7G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5794)
+Time: Wed Jun 11 21:16:48 2025 Türkiye Standart Saati elapsed time: 0.829470 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001d60fde5210):  JavaThread "main" [_thread_in_vm, id=10292, stack(0x000000507e100000,0x000000507e200000)]
+
+Stack: [0x000000507e100000,0x000000507e200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x67d2c9]
+V  [jvm.dll+0x834afa]
+V  [jvm.dll+0x8365be]
+V  [jvm.dll+0x836c23]
+V  [jvm.dll+0x2477ff]
+V  [jvm.dll+0x8307bb]
+V  [jvm.dll+0x621d16]
+V  [jvm.dll+0x621d7a]
+V  [jvm.dll+0x6245aa]
+V  [jvm.dll+0x6226b6]
+V  [jvm.dll+0x6339ea]
+V  [jvm.dll+0x62c7ca]
+V  [jvm.dll+0x215fd1]
+V  [jvm.dll+0x216109]
+V  [jvm.dll+0x383b59]
+V  [jvm.dll+0x38395d]
+C  0x000001d61a9ec850
+
+The last pc belongs to method entry point (kind = zerolocals) (printed below).
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  java.io.DataInputStream.readFully([BII)V+0 java.base@17.0.10
+J 480 c1 java.io.DataInputStream.readUTF(Ljava/io/DataInput;)Ljava/lang/String; java.base@17.0.10 (501 bytes) @ 0x000001d613563e8c [0x000001d6135637e0+0x00000000000006ac]
+j  java.io.DataInputStream.readUTF()Ljava/lang/String;+1 java.base@17.0.10
+j  org.apache.logging.log4j.core.config.plugins.processor.PluginCache.loadCacheFiles(Ljava/util/Enumeration;)V+97
+j  org.apache.logging.log4j.core.config.plugins.util.PluginRegistry.decodeCacheFiles(Ljava/lang/ClassLoader;)Ljava/util/Map;+44
+j  org.apache.logging.log4j.core.config.plugins.util.PluginRegistry.loadFromMainClassLoader()Ljava/util/Map;+21
+j  org.apache.logging.log4j.core.config.plugins.util.PluginManager.collectPlugins(Ljava/util/List;)V+19
+j  org.apache.logging.log4j.core.lookup.Interpolator.<init>(Lorg/apache/logging/log4j/core/lookup/StrLookup;Ljava/util/List;)V+53
+j  org.apache.logging.log4j.core.lookup.Interpolator.<init>(Ljava/util/Map;)V+12
+j  org.apache.logging.log4j.core.config.AbstractConfiguration.<init>(Lorg/apache/logging/log4j/core/LoggerContext;Lorg/apache/logging/log4j/core/config/ConfigurationSource;)V+91
+j  org.apache.logging.log4j.core.config.NullConfiguration.<init>()V+5
+j  org.apache.logging.log4j.core.LoggerContext.<clinit>()V+4
+v  ~StubRoutines::call_stub
+j  java.lang.Class.forName0(Ljava/lang/String;ZLjava/lang/ClassLoader;Ljava/lang/Class;)Ljava/lang/Class;+0 java.base@17.0.10
+j  java.lang.Class.forName(Ljava/lang/String;)Ljava/lang/Class;+11 java.base@17.0.10
+j  org.apache.log4j.LogManager.checkLog4jCore()Z+2
+j  org.apache.log4j.LogManager.<clinit>()V+0
+v  ~StubRoutines::call_stub
+j  org.apache.log4j.PropertyConfigurator.configure(Ljava/util/Properties;)V+8
+j  simphony.util.messages.Log4jMessageListener.<clinit>()V+123
+v  ~StubRoutines::call_stub
+j  simphony.util.messages.MessageCenter.getMessageCenter(Ljava/lang/String;Z)Lsimphony/util/messages/MessageCenter;+17
+j  simphony.util.messages.MessageCenter.getMessageCenter(Ljava/lang/Class;)Lsimphony/util/messages/MessageCenter;+32
+j  simphony.util.messages.MessageCenter.<clinit>()V+2
+v  ~StubRoutines::call_stub
+j  saf.core.runtime.Boot.<init>()V+7
+j  saf.core.runtime.Boot.main([Ljava/lang/String;)V+4
+j  repast.simphony.runtime.RepastMain.main([Ljava/lang/String;)V+97
+v  ~StubRoutines::call_stub
+method entry point (kind = zerolocals)  [0x000001d61a9ec520, 0x000001d61a9ec8c0]  928 bytes
+[MachCode]
+  0x000001d61a9ec520: 488b 5308 | 0fb7 4a2c | 0fb7 522a | 2bd1 81fa | f501 0000 | 0f86 2500 | 0000 488b | c248 c1e0 
+  0x000001d61a9ec540: 0348 83c0 | 5849 0387 | c003 0000 | 483b e00f | 870a 0000 | 0058 498b | e550 e921 | c3ff ff58 
+  0x000001d61a9ec560: 4c8d 74cc | f885 d20f | 8e09 0000 | 0068 0000 | 0000 ffca | 7ff7 5055 | 488b ec41 | 5568 0000 
+  0x000001d61a9ec580: 0000 4c8b | 6b08 4d8d | 6d30 5348 | 8b53 0848 | 8b52 0848 | 8b52 1848 | 8b52 7048 | 8b12 5248 
+  0x000001d61a9ec5a0: 8b53 1048 | 85d2 0f84 | 0700 0000 | 4881 c208 | 0100 0052 | 488b 5308 | 488b 5208 | 488b 5210 
+  0x000001d61a9ec5c0: 5241 5641 | 5568 0000 | 0000 4889 | 2424 41c6 | 8779 0300 | 0001 488b | 45d8 4885 | c00f 8484 
+  0x000001d61a9ec5e0: 0000 008b | 48fc 85c9 | 0f88 7900 | 0000 4803 | c148 8b48 | 0848 83e9 | 0248 8b54 | c810 48f7 
+  0x000001d61a9ec600: da49 8b14 | d648 85d2 | 7508 4883 | 4cc8 1801 | eb4f 8b52 | 0848 c1e2 | 0348 3354 | c818 48f7 
+  0x000001d61a9ec620: c2fc ffff | ff74 3a48 | f7c2 0200 | 0000 7531 | 4881 7cc8 | 1800 0000 | 0074 2148 | 817c c818 
+  0x000001d61a9ec640: 0100 0000 | 7416 4833 | 54c8 1848 | f7c2 fcff | ffff 740d | 4883 4cc8 | 1802 eb05 | 4889 54c8 
+  0x000001d61a9ec660: 1848 83e9 | 0279 9248 | 8b43 1048 | 85c0 7420 | 8b88 cc00 | 0000 83c1 | 0289 88cc | 0000 0023 
+  0x000001d61a9ec680: 88e0 0000 | 000f 8478 | 0100 00e9 | d100 0000 | 488b 4318 | 4885 c00f | 85b2 0000 | 00e8 0500 
+  0x000001d61a9ec6a0: 0000 e99b | 0000 0048 | 8bd3 488d | 4424 084c | 896d c049 | 8bcf c5f8 | 7749 89af | a802 0000 
+  0x000001d61a9ec6c0: 4989 8798 | 0200 0048 | 83ec 20f7 | c40f 0000 | 000f 841a | 0000 0048 | 83ec 0849 | ba50 2e45 
+  0x000001d61a9ec6e0: 59ff 7f00 | 0041 ffd2 | 4883 c408 | e90d 0000 | 0049 ba50 | 2e45 59ff | 7f00 0041 | ffd2 4883 
+  0x000001d61a9ec700: c420 49c7 | 8798 0200 | 0000 0000 | 0049 c787 | a802 0000 | 0000 0000 | 49c7 87a0 | 0200 0000 
+  0x000001d61a9ec720: 0000 00c5 | f877 4981 | 7f08 0000 | 0000 0f84 | 0500 0000 | e9c7 47ff | ff4c 8b6d | c04c 8b75 
+  0x000001d61a9ec740: c8c3 488b | 4318 4885 | c00f 8412 | 0000 008b | 4808 83c1 | 0289 4808 | 2348 200f | 84a2 0000 
+  0x000001d61a9ec760: 0089 8424 | 00f0 ffff | 8984 2400 | e0ff ff89 | 8424 00d0 | ffff 8984 | 2400 c0ff | ff89 8424 
+  0x000001d61a9ec780: 00b0 ffff | 8984 2400 | a0ff ff89 | 8424 0090 | ffff 41c6 | 8779 0300 | 0000 49ba | 7935 c559 
+  0x000001d61a9ec7a0: ff7f 0000 | 4180 3a00 | 0f84 4200 | 0000 488b | 55e8 498b | cf48 83ec | 20f7 c40f | 0000 000f 
+  0x000001d61a9ec7c0: 841a 0000 | 0048 83ec | 0849 ba00 | 307b 59ff | 7f00 0041 | ffd2 4883 | c408 e90d | 0000 0049 
+  0x000001d61a9ec7e0: ba00 307b | 59ff 7f00 | 0041 ffd2 | 4883 c420 | 410f b65d | 0049 ba90 | a9c7 59ff | 7f00 0041 
+  0x000001d61a9ec800: ff24 daba | 0000 0000 | e805 0000 | 00e9 9800 | 0000 488d | 4424 084c | 896d c049 | 8bcf c5f8 
+  0x000001d61a9ec820: 7749 89af | a802 0000 | 4989 8798 | 0200 0048 | 83ec 20f7 | c40f 0000 | 000f 841a | 0000 0048 
+  0x000001d61a9ec840: 83ec 0849 | ba40 3945 | 59ff 7f00 | 0041 ffd2 | 4883 c408 | e90d 0000 | 0049 ba40 | 3945 59ff 
+  0x000001d61a9ec860: 7f00 0041 | ffd2 4883 | c420 49c7 | 8798 0200 | 0000 0000 | 0049 c787 | a802 0000 | 0000 0000 
+  0x000001d61a9ec880: 49c7 87a0 | 0200 0000 | 0000 00c5 | f877 4981 | 7f08 0000 | 0000 0f84 | 0500 0000 | e95f 46ff 
+  0x000001d61a9ec8a0: ff4c 8b6d | c04c 8b75 | c8c3 488b | 5de8 e9ae | feff ff0f | 1f44 0000 | 0000 0000 | 0000 0000 
+[/MachCode]
+
+Compiled method (c1)     905  480       3       java.io.DataInputStream::readUTF (501 bytes)
+ total in heap  [0x000001d613563390,0x000001d613566348] = 12216
+ relocation     [0x000001d6135634e8,0x000001d6135637d8] = 752
+ main code      [0x000001d6135637e0,0x000001d613565640] = 7776
+ stub code      [0x000001d613565640,0x000001d6135657e8] = 424
+ oops           [0x000001d6135657e8,0x000001d6135657f0] = 8
+ metadata       [0x000001d6135657f0,0x000001d613565828] = 56
+ scopes data    [0x000001d613565828,0x000001d613565cd0] = 1192
+ scopes pcs     [0x000001d613565cd0,0x000001d6135662c0] = 1520
+ dependencies   [0x000001d6135662c0,0x000001d6135662c8] = 8
+ nul chk table  [0x000001d6135662c8,0x000001d613566348] = 128
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Verified Entry Point]
+  # {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream'
+  # parm0:    rdx:rdx   = 'java/io/DataInput'
+  #           [sp+0xf0]  (sp of caller)
+  0x000001d6135637e0: 8984 2400 | 90ff ff55 | 4881 ece0 
+
+  0x000001d6135637ec: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135637ec: 0000 0048 | be10 e47b | 2ad6 0100 | 008b becc | 0000 0083 | c702 89be | cc00 0000 | 81e7 fe07 
+  0x000001d61356380c: 0000 83ff | 000f 84aa | 1800 0048 | 3b02 488b 
+
+  0x000001d61356381c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d61356381c: f248 bf10 | e47b 2ad6 | 0100 008b | 7608 48c1 | e603 483b | b720 0100 | 0075 0d48 | 8387 2801 
+  0x000001d61356383c: 0000 01e9 | 6600 0000 | 483b b730 | 0100 0075 | 0d48 8387 | 3801 0000 | 01e9 5000 | 0000 4881 
+  0x000001d61356385c: bf20 0100 | 0000 0000 | 0075 1748 | 89b7 2001 | 0000 48c7 | 8728 0100 | 0001 0000 | 00e9 2c00 
+  0x000001d61356387c: 0000 4881 | bf30 0100 | 0000 0000 | 0075 1748 | 89b7 3001 | 0000 48c7 | 8738 0100 | 0001 0000 
+  0x000001d61356389c: 00e9 0800 | 0000 4883 | 8710 0100 | 0001 488b | f248 8bd6 | 4889 7424 | 6048 b8ff | ffff ffff 
+  0x000001d6135638bc: ;   {virtual_call}
+  0x000001d6135638bc: ffff ffe8 
+
+  0x000001d6135638c0: ; ImmutableOopMap {[96]=Oop }
+                      ;*invokeinterface readUnsignedShort {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@1 (line 583)
+  0x000001d6135638c0: 9cb5 4c07 | 4c8b 5c24 | 6049 83fb 
+
+  0x000001d6135638cc: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135638cc: 0075 1648 | be10 e47b | 2ad6 0100 | 0080 8e41 | 0100 0001 | e9c2 0000 
+
+  0x000001d6135638e4: ;   {metadata('java/io/DataInputStream')}
+  0x000001d6135638e4: 0048 bf10 | f909 0001 | 0000 0041 | 8b53 0848 | c1e2 0348 | 3bfa 0f85 | 8b00 0000 
+
+  0x000001d613563900: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563900: 48be 10e4 | 7b2a d601 | 0000 418b | 7b08 48c1 | e703 483b | be58 0100 | 0075 0d48 | 8386 6001 
+  0x000001d613563920: 0000 01e9 | 8400 0000 | 483b be68 | 0100 0075 | 0d48 8386 | 7001 0000 | 01e9 6e00 | 0000 4881 
+  0x000001d613563940: be58 0100 | 0000 0000 | 0075 1748 | 89be 5801 | 0000 48c7 | 8660 0100 | 0001 0000 | 00e9 4a00 
+  0x000001d613563960: 0000 4881 | be68 0100 | 0000 0000 | 0075 1748 | 89be 6801 | 0000 48c7 | 8670 0100 | 0001 0000 
+  0x000001d613563980: 00e9 2600 | 0000 e921 
+
+  0x000001d613563988: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563988: 0000 0048 | be10 e47b | 2ad6 0100 | 0048 83ae | 4801 0000 | 01e9 0500 | 0000 e905 | 0000 0048 
+  0x000001d6135639a8: 33db eb0a | 48bb 0100 | 0000 0000 | 0000 83fb 
+
+  0x000001d6135639b8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135639b8: 0048 bb10 | e47b 2ad6 | 0100 0048 | ba80 0100 | 0000 0000 | 000f 840a | 0000 0048 | ba90 0100 
+  0x000001d6135639d8: 0000 0000 | 0048 8b34 | 1348 8d76 | 0148 8934 | 130f 84b8 | 0200 0049 | 83fb 0075 
+
+  0x000001d6135639f4: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135639f4: 1648 ba10 | e47b 2ad6 | 0100 0080 | 8a99 0100 | 0001 e9c2 
+
+  0x000001d613563a08: ;   {metadata('java/io/DataInputStream')}
+  0x000001d613563a08: 0000 0048 | be10 f909 | 0001 0000 | 0041 8b5b | 0848 c1e3 | 0348 3bf3 | 0f85 8b00 
+
+  0x000001d613563a24: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563a24: 0000 48ba | 10e4 7b2a | d601 0000 | 418b 7308 | 48c1 e603 | 483b b2b0 | 0100 0075 | 0d48 8382 
+  0x000001d613563a44: b801 0000 | 01e9 7f00 | 0000 483b | b2c0 0100 | 0075 0d48 | 8382 c801 | 0000 01e9 | 6900 0000 
+  0x000001d613563a64: 4881 bab0 | 0100 0000 | 0000 0075 | 1748 89b2 | b001 0000 | 48c7 82b8 | 0100 0001 | 0000 00e9 
+  0x000001d613563a84: 4500 0000 | 4881 bac0 | 0100 0000 | 0000 0075 | 1748 89b2 | c001 0000 | 48c7 82c8 | 0100 0001 
+  0x000001d613563aa4: 0000 00e9 | 2100 0000 | e91c 0000 
+
+  0x000001d613563ab0: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563ab0: 0048 ba10 | e47b 2ad6 | 0100 0048 | 83aa a001 | 0000 01e9 | 1f16 0000 | e900 0000 | 004d 8bc3 
+  0x000001d613563ad0: ; implicit exception: dispatches to 0x000001d6135650f0
+  0x000001d613563ad0: 418b 5810 
+
+  0x000001d613563ad4: ; implicit exception: dispatches to 0x000001d6135650f5
+  0x000001d613563ad4: 8b5b 0c3b 
+
+  0x000001d613563ad8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563ad8: d848 bb10 | e47b 2ad6 | 0100 0048 | bae8 0100 | 0000 0000 | 000f 8c0a | 0000 0048 | bad8 0100 
+  0x000001d613563af8: 0000 0000 | 0048 8b34 | 1348 8d76 | 0148 8934 | 130f 8c08 | 0000 004c | 8be8 e973 | 0100 004c 
+  0x000001d613563b18: 8bc8 41d1 | e149 8bd9 
+
+  0x000001d613563b20: ;   {metadata({type array byte})}
+  0x000001d613563b20: 48ba c007 | 0400 0100 | 0000 4c8b | e848 63db | 488b fb48 | 81fb ffff | ff00 0f87 | ba15 0000 
+  0x000001d613563b40: 48be 1700 | 0000 0000 | 0000 488d | 341e 4883 | e6f8 498b | 8708 0100 | 0048 8d34 | 3049 3bb7 
+  0x000001d613563b60: 1801 0000 | 0f87 9015 | 0000 4989 | b708 0100 | 0048 2bf0 | 48c7 0001 | 0000 0048 | 8bca 48c1 
+  0x000001d613563b80: e903 8948 | 0889 580c | 4883 ee10 | 0f84 1a00 | 0000 4885 | f60f 8411 | 0000 0048 | 33db 48c1 
+  0x000001d613563ba0: ee03 4889 | 5cf0 0848 | ffce 75f6 | 410f be5f | 3883 fb00 | 0f85 4a15 | 0000 4c8b | d045 8950 
+  0x000001d613563bc0: 1049 8bd8 | 4833 d848 | c1eb 1448 | 83fb 000f | 854b 1500 | 0049 8bd9 
+
+  0x000001d613563bd8: ;   {metadata({type array char})}
+  0x000001d613563bd8: 48ba f001 | 0400 0100 | 0000 4863 | db48 8bfb | 4881 fbff | ffff 000f | 8743 1500 | 0048 be17 
+  0x000001d613563bf8: 0000 0000 | 0000 0048 | 8d34 5e48 | 83e6 f849 | 8b87 0801 | 0000 488d | 3430 493b | b718 0100 
+  0x000001d613563c18: 000f 8719 | 1500 0049 | 89b7 0801 | 0000 482b | f048 c700 | 0100 0000 | 488b ca48 | c1e9 0389 
+  0x000001d613563c38: 4808 8958 | 0c48 83ee | 100f 841a | 0000 0048 | 85f6 0f84 | 1100 0000 | 4833 db48 | c1ee 0348 
+  0x000001d613563c58: 895c f008 | 48ff ce75 | f641 0fbe | 5f38 83fb | 000f 85d3 | 1400 004c | 8bd0 4589 | 5014 498b 
+  0x000001d613563c78: d848 33d8 | 48c1 eb14 | 4883 fb00 | 0f85 d414 | 0000 418b | 5814 418b 
+
+  0x000001d613563c90: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563c90: 5010 48be | 10e4 7b2a | d601 0000 | ff86 f801 | 0000 e924 | 0100 004c | 8be8 498b 
+
+  0x000001d613563cac: ;   {metadata({type array byte})}
+  0x000001d613563cac: dd48 bac0 | 0704 0001 | 0000 0048 | 63db 488b | fb48 81fb | ffff ff00 | 0f87 ac14 | 0000 48be 
+  0x000001d613563ccc: 1700 0000 | 0000 0000 | 488d 341e | 4883 e6f8 | 498b 8708 | 0100 0048 | 8d34 3049 | 3bb7 1801 
+  0x000001d613563cec: 0000 0f87 | 8214 0000 | 4989 b708 | 0100 0048 | 2bf0 48c7 | 0001 0000 | 0048 8bca | 48c1 e903 
+  0x000001d613563d0c: 8948 0889 | 580c 4883 | ee10 0f84 | 1a00 0000 | 4885 f60f | 8411 0000 | 0048 33db | 48c1 ee03 
+  0x000001d613563d2c: 4889 5cf0 | 0848 ffce | 75f6 4c8b | c049 8bdd 
+
+  0x000001d613563d3c: ;   {metadata({type array char})}
+  0x000001d613563d3c: 48ba f001 | 0400 0100 | 0000 4863 | db48 8bfb | 4881 fbff | ffff 000f | 8727 1400 | 0048 be17 
+  0x000001d613563d5c: 0000 0000 | 0000 0048 | 8d34 5e48 | 83e6 f849 | 8b87 0801 | 0000 488d | 3430 493b | b718 0100 
+  0x000001d613563d7c: 000f 87fd | 1300 0049 | 89b7 0801 | 0000 482b | f048 c700 | 0100 0000 | 488b ca48 | c1e9 0389 
+  0x000001d613563d9c: 4808 8958 | 0c48 83ee | 100f 841a | 0000 0048 | 85f6 0f84 | 1100 0000 | 4833 db48 | c1ee 0348 
+  0x000001d613563dbc: 895c f008 | 48ff ce75 | f648 8bd8 | 498b d048 | 895c 2478 
+
+  0x000001d613563dd0: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563dd0: 4d8b c349 | b910 e47b | 2ad6 0100 | 0045 8b40 | 0849 c1e0 | 034d 3b81 | 2002 0000 | 750d 4983 
+  0x000001d613563df0: 8128 0200 | 0001 e966 | 0000 004d | 3b81 3002 | 0000 750d | 4983 8138 | 0200 0001 | e950 0000 
+  0x000001d613563e10: 0049 81b9 | 2002 0000 | 0000 0000 | 7517 4d89 | 8120 0200 | 0049 c781 | 2802 0000 | 0100 0000 
+  0x000001d613563e30: e92c 0000 | 0049 81b9 | 3002 0000 | 0000 0000 | 7517 4d89 | 8130 0200 | 0049 c781 | 3802 0000 
+  0x000001d613563e50: 0100 0000 | e908 0000 | 0049 8381 | 1002 0000 | 014c 8bc2 | 41b9 0000 | 0000 498b | fd48 8954 
+  0x000001d613563e70: 2470 498b | d344 896c | 2468 6666 | 9048 b8ff | ffff ffff 
+
+  0x000001d613563e84: ;   {virtual_call}
+  0x000001d613563e84: ffff ffe8 
+
+  0x000001d613563e88: ; ImmutableOopMap {[112]=Oop [120]=Oop }
+                      ;*invokeinterface readFully {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@87 (line 602)
+  0x000001d613563e88: 14b0 4c07 | ba00 0000 | 00b8 0000 | 0000 488b | 5c24 7848 | 8b7c 2470 | 8b74 2468 | e9b5 0000 
+  0x000001d613563ea8: 000f 1f80 | 0000 0000 
+
+  0x000001d613563eb0: ; implicit exception: dispatches to 0x000001d61356518a
+  0x000001d613563eb0: 3b47 0c0f | 83db 1200 | 0048 63c8 | 0fbe 4c0f | 1081 e1ff | 0000 0083 
+
+  0x000001d613563ec8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563ec8: f97f 49b8 | 10e4 7b2a | d601 0000 | 49b9 7802 | 0000 0000 | 0000 0f8f | 0a00 0000 | 49b9 6802 
+  0x000001d613563ee8: 0000 0000 | 0000 4f8b | 1c08 4d8d | 5b01 4f89 | 1c08 0f8f | 9e00 0000 | ffc0 4c8b | c241 ffc0 
+  0x000001d613563f08: ; implicit exception: dispatches to 0x000001d6135651a2
+  0x000001d613563f08: 3b53 0c0f | 839b 1200 | 0048 63d2 | 6689 4c53 
+
+  0x000001d613563f18: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563f18: 1048 ba10 | e47b 2ad6 | 0100 008b | 8ad0 0000 | 0083 c102 | 898a d000 | 0000 81e1 | fe3f 0000 
+  0x000001d613563f38: 83f9 000f | 8479 1200 | 004d 8b97 
+
+  0x000001d613563f44: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@131 (line 608)
+  0x000001d613563f44: 5803 0000 
+
+  0x000001d613563f48: ;   {poll}
+  0x000001d613563f48: 4185 0248 | ba10 e47b | 2ad6 0100 | 00ff 82a0 | 0200 0049 | 8bd0 3bc6 
+
+  0x000001d613563f60: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563f60: 48b9 10e4 | 7b2a d601 | 0000 49b8 | 5802 0000 | 0000 0000 | 0f8c 0a00 | 0000 49b8 | 4802 0000 
+  0x000001d613563f80: 0000 0000 | 4e8b 0c01 | 4d8d 4901 | 4e89 0c01 | 0f8c 1aff | ffff 4c8b | dae9 1a00 
+
+  0x000001d613563f9c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563f9c: 0000 48b9 | 10e4 7b2a | d601 0000 | ff81 8802 | 0000 4c8b | da0f 1f80 | 0000 0000 
+
+  0x000001d613563fb8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613563fb8: 3bc6 48ba | 10e4 7b2a | d601 0000 | 48b9 b802 | 0000 0000 | 0000 0f8d | 0a00 0000 | 48b9 c802 
+  0x000001d613563fd8: 0000 0000 | 0000 4c8b | 040a 4d8d | 4001 4c89 | 040a 0f8d | e10e 0000 
+
+  0x000001d613563ff0: ; implicit exception: dispatches to 0x000001d6135651db
+  0x000001d613563ff0: 3b47 0c0f | 83ec 1100 | 0048 63d0 | 0fbe 5417 | 1081 e2ff | 0000 0048 | 8bca c1f9 
+
+  0x000001d61356400c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d61356400c: 0449 b810 | e47b 2ad6 | 0100 0049 | b9e0 0200 | 0000 0000 | 0083 f900 | 4d8b e949 | b9f0 0200 
+  0x000001d61356402c: 0000 0000 | 004d 0f45 | cd83 f901 | 4d8b e949 | b900 0300 | 0000 0000 | 004d 0f45 | cd83 f902 
+  0x000001d61356404c: 4d8b e949 | b910 0300 | 0000 0000 | 004d 0f45 | cd83 f903 | 4d8b e949 | b920 0300 | 0000 0000 
+  0x000001d61356406c: 004d 0f45 | cd83 f904 | 4d8b e949 | b930 0300 | 0000 0000 | 004d 0f45 | cd83 f905 | 4d8b e949 
+  0x000001d61356408c: b940 0300 | 0000 0000 | 004d 0f45 | cd83 f906 | 4d8b e949 | b950 0300 | 0000 0000 | 004d 0f45 
+  0x000001d6135640ac: cd83 f907 | 4d8b e949 | b960 0300 | 0000 0000 | 004d 0f45 | cd83 f908 | 4d8b e949 | b970 0300 
+  0x000001d6135640cc: 0000 0000 | 004d 0f45 | cd83 f909 | 4d8b e949 | b980 0300 | 0000 0000 | 004d 0f45 | cd83 f90a 
+  0x000001d6135640ec: 4d8b e949 | b990 0300 | 0000 0000 | 004d 0f45 | cd83 f90b | 4d8b e949 | b9a0 0300 | 0000 0000 
+  0x000001d61356410c: 004d 0f45 | cd83 f90c | 4d8b e949 | b9b0 0300 | 0000 0000 | 004d 0f45 | cd83 f90d | 4d8b e949 
+  0x000001d61356412c: b9c0 0300 | 0000 0000 | 004d 0f45 | cd83 f90e | 4d8b e949 | b9d0 0300 | 0000 0000 | 004d 0f45 
+  0x000001d61356414c: cd4f 8b2c | 0849 ba01 | 0000 0000 | 0000 004d | 03ea 4f89 | 2c08 83f9 | 000f 8c09 | 0000 0083 
+  0x000001d61356416c: f907 0f8e | a502 0000 | 83f9 0c0f | 8417 0000 | 0083 f90d | 0f84 0e00 | 0000 83f9 | 0e0f 84a2 
+  0x000001d61356418c: 0000 00e9 | ee02 0000 | 83c0 023b 
+
+  0x000001d613564198: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564198: c648 b910 | e47b 2ad6 | 0100 0049 | b810 0400 | 0000 0000 | 000f 8f0a | 0000 0049 | b800 0400 
+  0x000001d6135641b8: 0000 0000 | 004e 8b0c | 014d 8d49 | 014e 890c | 010f 8f9a | 0e00 0048 | 8bc8 ffc9 | 3b4f 0c0f 
+  0x000001d6135641d8: 8316 1000 | 0048 63c9 | 0fbe 4c0f | 104c 8bc1 | 4181 e0c0 | 0000 0041 | 81f8 8000 
+
+  0x000001d6135641f4: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135641f4: 0000 49b8 | 10e4 7b2a | d601 0000 | 49b9 3004 | 0000 0000 | 0000 0f84 | 0a00 0000 | 49b9 4004 
+  0x000001d613564214: 0000 0000 | 0000 4f8b | 2c08 4d8d | 6d01 4f89 | 2c08 0f84 | 7e01 0000 | e930 0900 | 0083 c003 
+  0x000001d613564234: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564234: 3bc6 48b9 | 10e4 7b2a | d601 0000 | 49b8 4005 | 0000 0000 | 0000 0f8f | 0a00 0000 | 49b8 3005 
+  0x000001d613564254: 0000 0000 | 0000 4e8b | 0c01 4d8d | 4901 4e89 | 0c01 0f8f | a50d 0000 | 488b c883 | e902 3b4f 
+  0x000001d613564274: 0c0f 8386 | 0f00 0048 | 63c9 0fbe | 4c0f 104c | 8bc8 41ff | c944 894c | 246c 443b | 4f0c 0f83 
+  0x000001d613564294: 770f 0000 | 4d63 c146 | 0fbe 4407 | 104c 8be9 | 4181 e5c0 | 0000 0041 | 81fd 8000 
+
+  0x000001d6135642b0: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135642b0: 0000 49bd | 10e4 7b2a | d601 0000 | 49be 6005 | 0000 0000 | 0000 0f85 | 0a00 0000 | 49be 7005 
+  0x000001d6135642d0: 0000 0000 | 0000 4f8b | 4c35 004d | 8d49 014f | 894c 3500 | 0f85 0f05 | 0000 4d8b | c841 81e1 
+  0x000001d6135642f0: c000 0000 | 4181 f980 
+
+  0x000001d6135642f8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135642f8: 0000 0049 | b910 e47b | 2ad6 0100 | 0049 bd90 | 0500 0000 | 0000 000f | 850a 0000 | 0049 bd80 
+  0x000001d613564318: 0500 0000 | 0000 004f | 8b34 294d | 8d76 014f | 8934 290f | 85c8 0400 | 004d 8bcb | 41ff c183 
+  0x000001d613564338: e20f c1e2 | 0c83 e13f | c1e1 0648 | 0bd1 4183 | e03f 490b | d044 3b5b | 0c0f 83d0 | 0e00 004d 
+  0x000001d613564358: 63db 6642 | 8954 5b10 
+
+  0x000001d613564360: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564360: 48ba 10e4 | 7b2a d601 | 0000 8b8a | d000 0000 | 83c1 0289 | 8ad0 0000 | 0081 e1fe | 3f00 0083 
+  0x000001d613564380: f900 0f84 | ad0e 0000 | 4d8b 9758 
+
+  0x000001d61356438c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@458 (line 646)
+                      ;   {poll}
+  0x000001d61356438c: 0300 0041 
+
+  0x000001d613564390: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564390: 8502 48ba | 10e4 7b2a | d601 0000 | ff82 6806 | 0000 4d8b | d9e9 0efc | ffff 4d8b | c341 ffc0 
+  0x000001d6135643b0: 83e2 1fc1 | e206 83e1 | 3f48 0bd1 
+
+  0x000001d6135643bc: ; implicit exception: dispatches to 0x000001d613565256
+  0x000001d6135643bc: 443b 5b0c | 0f83 9a0e | 0000 4d63 | db66 4289 
+
+  0x000001d6135643cc: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135643cc: 545b 1048 | ba10 e47b | 2ad6 0100 | 008b 8ad0 | 0000 0083 | c102 898a | d000 0000 | 81e1 fe3f 
+  0x000001d6135643ec: 0000 83f9 | 000f 8477 | 0e00 004d | 8b97 5803 
+
+  0x000001d6135643fc: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@333 (line 631)
+                      ;   {poll}
+  0x000001d6135643fc: 0000 4185 
+
+  0x000001d613564400: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564400: 0248 ba10 | e47b 2ad6 | 0100 00ff | 8218 0500 | 004d 8bd8 | e99f fbff | ffff c049 | 8bcb ffc1 
+  0x000001d613564420: ; implicit exception: dispatches to 0x000001d61356528f
+  0x000001d613564420: 443b 5b0c | 0f83 6f0e | 0000 4d63 | db66 4289 
+
+  0x000001d613564430: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564430: 545b 1048 | ba10 e47b | 2ad6 0100 | 0044 8b82 | d000 0000 | 4183 c002 | 4489 82d0 | 0000 0041 
+  0x000001d613564450: 81e0 fe3f | 0000 4183 | f800 0f84 | 470e 0000 | 4d8b 9758 
+
+  0x000001d613564464: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@241 (line 618)
+                      ;   {poll}
+  0x000001d613564464: 0300 0041 
+
+  0x000001d613564468: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564468: 8502 48ba | 10e4 7b2a | d601 0000 | ff82 e803 | 0000 4c8b | d9e9 36fb | ffff 8984 | 2488 0000 
+  0x000001d613564488: 000f 1f80 | 0000 0000 
+
+  0x000001d613564490: ;   {no_reloc}
+  0x000001d613564490: e942 0e00 | 0000 0000 | 0000 e942 | 0e00 0048 | 8984 2490 | 0000 0090 
+
+  0x000001d6135644a8: ;   {no_reloc}
+  0x000001d6135644a8: e950 0e00 | 0000 0000 | 0000 498b | 8708 0100 | 0048 8d78 | 1849 3bbf | 1801 0000 | 0f87 3d0e 
+  0x000001d6135644c8: 0000 4989 | bf08 0100 | 0048 c700 | 0100 0000 | 488b ca48 | c1e9 0389 | 4808 4833 | c989 480c 
+  0x000001d6135644e8: 4833 c948 | 8948 104c 
+
+  0x000001d6135644f0: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135644f0: 8bc0 48ba | 10e4 7b2a | d601 0000 | 4883 8280 | 0600 0001 
+
+  0x000001d613564504: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613564504: 49b8 a8b5 | 442a d601 | 0000 418b | 90cc 0000 | 0083 c202 | 4189 90cc | 0000 0081 | e2fe ff1f 
+  0x000001d613564524: 0083 fa00 | 0f84 e60d | 0000 4c8b 
+
+  0x000001d613564530: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613564530: c048 baa8 | b544 2ad6 | 0100 0048 | 8382 1001 | 0000 0141 | b810 0000 | 0048 8bd0 | 4889 8424 
+  0x000001d613564550: 8000 0000 
+
+  0x000001d613564554: ;   {optimized virtual_call}
+  0x000001d613564554: 6666 90e8 
+
+  0x000001d613564558: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::<init>@3 (line 106)
+                      ; - java.io.DataInputStream::readUTF@469 (line 649)
+  0x000001d613564558: 24ce 4c07 | 488b 8424 | 8000 0000 
+
+  0x000001d613564564: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564564: 49b8 10e4 | 7b2a d601 | 0000 4983 | 8090 0600 
+
+  0x000001d613564574: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564574: 0001 49b8 | 18bc 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d613564594: ff1f 0083 | fa00 0f84 | 950d 0000 | 488b 8424 | 8000 0000 
+
+  0x000001d6135645a8: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d6135645a8: 49b8 18bc | 442a d601 | 0000 4983 | 8010 0100 
+
+  0x000001d6135645b8: ;   {oop("malformed input around byte "{0x00000000899edc00})}
+  0x000001d6135645b8: 0001 49b8 | 00dc 9e89 | 0000 0000 | 488b 9424 | 8000 0000 
+
+  0x000001d6135645cc: ;   {optimized virtual_call}
+  0x000001d6135645cc: 6666 90e8 
+
+  0x000001d6135645d0: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 179)
+                      ; - java.io.DataInputStream::readUTF@474 (line 649)
+  0x000001d6135645d0: accd 4c07 | 488b 8424 | 8000 0000 
+
+  0x000001d6135645dc: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135645dc: 49b8 10e4 | 7b2a d601 | 0000 4983 | 80c8 0600 
+
+  0x000001d6135645ec: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d6135645ec: 0001 49b8 | 98b8 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d61356460c: ff1f 0083 | fa00 0f84 | 3e0d 0000 | 488b 8424 | 8000 0000 
+
+  0x000001d613564620: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564620: 49b8 98b8 | 442a d601 | 0000 4983 | 8010 0100 | 0001 448b | 8424 8800 | 0000 488b | 9424 8000 
+  0x000001d613564640: 0000 0f1f 
+
+  0x000001d613564644: ;   {optimized virtual_call}
+  0x000001d613564644: 4400 00e8 
+
+  0x000001d613564648: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 253)
+                      ; - java.io.DataInputStream::readUTF@479 (line 649)
+  0x000001d613564648: 34cd 4c07 | 488b 8424 | 8000 0000 
+
+  0x000001d613564654: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564654: 48ba 10e4 | 7b2a d601 | 0000 4883 | 8200 0700 
+
+  0x000001d613564664: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564664: 0001 48ba | 20c1 442a | d601 0000 | 448b 82cc | 0000 0041 | 83c0 0244 | 8982 cc00 | 0000 4181 
+  0x000001d613564684: e0fe ff1f | 0041 83f8 | 000f 84e4 | 0c00 0048 | 8b84 2480 
+
+  0x000001d613564698: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564698: 0000 0048 | ba20 c144 | 2ad6 0100 | 0048 8382 | 1001 0000 
+
+  0x000001d6135646ac: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d6135646ac: 0148 ba48 | c444 2ad6 | 0100 0044 | 8b82 cc00 | 0000 4183 | c002 4489 | 82cc 0000 | 0041 81e0 
+  0x000001d6135646cc: feff 1f00 | 4183 f800 | 0f84 be0c 
+
+  0x000001d6135646d8: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d6135646d8: 0000 48ba | 48c4 442a | d601 0000 | ff82 2001 | 0000 488b | 8424 8000 | 0000 0fbe | 5010 83fa 
+  0x000001d6135646f8: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d6135646f8: 0048 ba48 | c444 2ad6 | 0100 0049 | b830 0100 | 0000 0000 | 000f 850a | 0000 0049 | b840 0100 
+  0x000001d613564718: 0000 0000 | 004e 8b0c | 024d 8d49 | 014e 890c | 020f 851a 
+
+  0x000001d61356472c: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d61356472c: 0000 0048 | ba48 c444 | 2ad6 0100 | 00ff 8250 | 0100 00ba | 0100 0000 | e905 0000 | 00ba 0000 
+  0x000001d61356474c: 0000 83e2 | 0183 fa00 
+
+  0x000001d613564754: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564754: 48ba 20c1 | 442a d601 | 0000 49b8 | 4801 0000 | 0000 0000 | 0f84 0a00 | 0000 49b8 | 5801 0000 
+  0x000001d613564774: 0000 0000 | 4e8b 0c02 | 4d8d 4901 | 4e89 0c02 | 0f84 3f00 | 0000 8b50 | 1444 8b48 
+
+  0x000001d613564790: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564790: 0c49 b820 | c144 2ad6 | 0100 0049 | 8380 6801 | 0000 0141 | b800 0000 | 0066 0f1f 
+
+  0x000001d6135647ac: ;   {static_call}
+  0x000001d6135647ac: 4400 00e8 
+
+  0x000001d6135647b0: ; ImmutableOopMap {[144]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@16 (line 453)
+                      ; - java.io.DataInputStream::readUTF@482 (line 649)
+  0x000001d6135647b0: ccd1 4c07 
+
+  0x000001d6135647b4: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d6135647b4: 48ba 20c1 | 442a d601 | 0000 ff82 | 7801 0000 | e910 0800 | 008b 5014 | 448b 480c 
+
+  0x000001d6135647d0: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d6135647d0: 49b8 20c1 | 442a d601 | 0000 4983 | 8090 0100 | 0001 41b8 | 0000 0000 | 0f1f 8000 
+
+  0x000001d6135647ec: ;   {static_call}
+  0x000001d6135647ec: 0000 00e8 
+
+  0x000001d6135647f0: ; ImmutableOopMap {[144]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@31 (line 454)
+                      ; - java.io.DataInputStream::readUTF@482 (line 649)
+  0x000001d6135647f0: 8cd1 4c07 | e9e0 0700 | 0089 8424 | 8c00 0000 
+
+  0x000001d613564800: ;   {no_reloc}
+  0x000001d613564800: e9c3 0b00 | 0000 0000 | 0000 e9c3 | 0b00 0048 | 8984 24a0 | 0000 0090 
+
+  0x000001d613564818: ;   {no_reloc}
+  0x000001d613564818: e9d1 0b00 | 0000 0000 | 0000 498b | 8708 0100 | 0048 8d78 | 1849 3bbf | 1801 0000 | 0f87 be0b 
+  0x000001d613564838: 0000 4989 | bf08 0100 | 0048 c700 | 0100 0000 | 488b ca48 | c1e9 0389 | 4808 4833 | c989 480c 
+  0x000001d613564858: 4833 c948 | 8948 104c 
+
+  0x000001d613564860: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564860: 8bc0 48ba | 10e4 7b2a | d601 0000 | 4883 82a0 | 0500 0001 
+
+  0x000001d613564874: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613564874: 49b8 a8b5 | 442a d601 | 0000 418b | 90cc 0000 | 0083 c202 | 4189 90cc | 0000 0081 | e2fe ff1f 
+  0x000001d613564894: 0083 fa00 | 0f84 670b | 0000 4c8b 
+
+  0x000001d6135648a0: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d6135648a0: c048 baa8 | b544 2ad6 | 0100 0048 | 8382 1001 | 0000 0141 | b810 0000 | 0048 8bd0 | 4889 8424 
+  0x000001d6135648c0: 9800 0000 
+
+  0x000001d6135648c4: ;   {optimized virtual_call}
+  0x000001d6135648c4: 6666 90e8 
+
+  0x000001d6135648c8: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::<init>@3 (line 106)
+                      ; - java.io.DataInputStream::readUTF@403 (line 641)
+  0x000001d6135648c8: b4ca 4c07 | 488b 8424 | 9800 0000 
+
+  0x000001d6135648d4: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135648d4: 49b8 10e4 | 7b2a d601 | 0000 4983 | 80b0 0500 
+
+  0x000001d6135648e4: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d6135648e4: 0001 49b8 | 18bc 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d613564904: ff1f 0083 | fa00 0f84 | 160b 0000 | 488b 8424 | 9800 0000 
+
+  0x000001d613564918: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564918: 49b8 18bc | 442a d601 | 0000 4983 | 8010 0100 
+
+  0x000001d613564928: ;   {oop("malformed input around byte "{0x00000000899edc00})}
+  0x000001d613564928: 0001 49b8 | 00dc 9e89 | 0000 0000 | 488b 9424 | 9800 0000 
+
+  0x000001d61356493c: ;   {optimized virtual_call}
+  0x000001d61356493c: 6666 90e8 
+
+  0x000001d613564940: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 179)
+                      ; - java.io.DataInputStream::readUTF@408 (line 641)
+  0x000001d613564940: 3cca 4c07 | 488b 8424 | 9800 0000 
+
+  0x000001d61356494c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d61356494c: 49b8 10e4 | 7b2a d601 | 0000 4983 | 80e8 0500 
+
+  0x000001d61356495c: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d61356495c: 0001 49b8 | 98b8 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d61356497c: ff1f 0083 | fa00 0f84 | bf0a 0000 | 488b 8424 | 9800 0000 
+
+  0x000001d613564990: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564990: 49b8 98b8 | 442a d601 | 0000 4983 | 8010 0100 | 0001 448b | 4424 6c48 | 8b94 2498 
+
+  0x000001d6135649ac: ;   {optimized virtual_call}
+  0x000001d6135649ac: 0000 00e8 
+
+  0x000001d6135649b0: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 253)
+                      ; - java.io.DataInputStream::readUTF@415 (line 641)
+  0x000001d6135649b0: ccc9 4c07 | 488b 8424 | 9800 0000 
+
+  0x000001d6135649bc: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135649bc: 48ba 10e4 | 7b2a d601 | 0000 4883 | 8220 0600 
+
+  0x000001d6135649cc: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d6135649cc: 0001 48ba | 20c1 442a | d601 0000 | 448b 82cc | 0000 0041 | 83c0 0244 | 8982 cc00 | 0000 4181 
+  0x000001d6135649ec: e0fe ff1f | 0041 83f8 | 000f 846d | 0a00 0048 | 8b84 2498 
+
+  0x000001d613564a00: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564a00: 0000 0048 | ba20 c144 | 2ad6 0100 | 0048 8382 | 1001 0000 
+
+  0x000001d613564a14: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564a14: 0148 ba48 | c444 2ad6 | 0100 0044 | 8b82 cc00 | 0000 4183 | c002 4489 | 82cc 0000 | 0041 81e0 
+  0x000001d613564a34: feff 1f00 | 4183 f800 | 0f84 470a 
+
+  0x000001d613564a40: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564a40: 0000 48ba | 48c4 442a | d601 0000 | ff82 2001 | 0000 488b | 8424 9800 | 0000 0fbe | 5010 83fa 
+  0x000001d613564a60: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564a60: 0048 ba48 | c444 2ad6 | 0100 0049 | b830 0100 | 0000 0000 | 000f 850a | 0000 0049 | b840 0100 
+  0x000001d613564a80: 0000 0000 | 004e 8b0c | 024d 8d49 | 014e 890c | 020f 851a 
+
+  0x000001d613564a94: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564a94: 0000 0048 | ba48 c444 | 2ad6 0100 | 00ff 8250 | 0100 00ba | 0100 0000 | e905 0000 | 00ba 0000 
+  0x000001d613564ab4: 0000 83e2 | 0183 fa00 
+
+  0x000001d613564abc: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564abc: 48ba 20c1 | 442a d601 | 0000 49b8 | 4801 0000 | 0000 0000 | 0f84 0a00 | 0000 49b8 | 5801 0000 
+  0x000001d613564adc: 0000 0000 | 4e8b 0c02 | 4d8d 4901 | 4e89 0c02 | 0f84 3f00 | 0000 8b50 | 1444 8b48 
+
+  0x000001d613564af8: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564af8: 0c49 b820 | c144 2ad6 | 0100 0049 | 8380 6801 | 0000 0141 | b800 0000 | 0066 0f1f 
+
+  0x000001d613564b14: ;   {static_call}
+  0x000001d613564b14: 4400 00e8 
+
+  0x000001d613564b18: ; ImmutableOopMap {[160]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@16 (line 453)
+                      ; - java.io.DataInputStream::readUTF@418 (line 641)
+  0x000001d613564b18: 64ce 4c07 
+
+  0x000001d613564b1c: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564b1c: 48ba 20c1 | 442a d601 | 0000 ff82 | 7801 0000 | e970 0400 | 008b 5014 | 448b 480c 
+
+  0x000001d613564b38: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564b38: 49b8 20c1 | 442a d601 | 0000 4983 | 8090 0100 | 0001 41b8 | 0000 0000 | 0f1f 8000 
+
+  0x000001d613564b54: ;   {static_call}
+  0x000001d613564b54: 0000 00e8 
+
+  0x000001d613564b58: ; ImmutableOopMap {[160]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@31 (line 454)
+                      ; - java.io.DataInputStream::readUTF@418 (line 641)
+  0x000001d613564b58: 24ce 4c07 | e940 0400 | 0089 8424 | b000 0000 
+
+  0x000001d613564b68: ;   {no_reloc}
+  0x000001d613564b68: e94c 0900 | 0000 0000 | 0000 e94c | 0900 0048 | 8984 24b8 | 0000 0090 
+
+  0x000001d613564b80: ;   {no_reloc}
+  0x000001d613564b80: e95a 0900 | 0000 0000 | 0000 498b | 8708 0100 | 0048 8d78 | 1849 3bbf | 1801 0000 | 0f87 4709 
+  0x000001d613564ba0: 0000 4989 | bf08 0100 | 0048 c700 | 0100 0000 | 488b ca48 | c1e9 0389 | 4808 4833 | c989 480c 
+  0x000001d613564bc0: 4833 c948 | 8948 104c 
+
+  0x000001d613564bc8: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564bc8: 8bc0 48ba | 10e4 7b2a | d601 0000 | 4883 8250 | 0400 0001 
+
+  0x000001d613564bdc: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613564bdc: 49b8 a8b5 | 442a d601 | 0000 418b | 90cc 0000 | 0083 c202 | 4189 90cc | 0000 0081 | e2fe ff1f 
+  0x000001d613564bfc: 0083 fa00 | 0f84 f008 | 0000 4c8b 
+
+  0x000001d613564c08: ;   {metadata(method data for {method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613564c08: c048 baa8 | b544 2ad6 | 0100 0048 | 8382 1001 | 0000 0141 | b810 0000 | 0048 8bd0 | 4889 8424 
+  0x000001d613564c28: a800 0000 
+
+  0x000001d613564c2c: ;   {optimized virtual_call}
+  0x000001d613564c2c: 6666 90e8 
+
+  0x000001d613564c30: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::<init>@3 (line 106)
+                      ; - java.io.DataInputStream::readUTF@291 (line 627)
+  0x000001d613564c30: 4cc7 4c07 | 488b 8424 | a800 0000 
+
+  0x000001d613564c3c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564c3c: 49b8 10e4 | 7b2a d601 | 0000 4983 | 8060 0400 
+
+  0x000001d613564c4c: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564c4c: 0001 49b8 | 18bc 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d613564c6c: ff1f 0083 | fa00 0f84 | 9f08 0000 | 488b 8424 | a800 0000 
+
+  0x000001d613564c80: ;   {metadata(method data for {method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564c80: 49b8 18bc | 442a d601 | 0000 4983 | 8010 0100 
+
+  0x000001d613564c90: ;   {oop("malformed input around byte "{0x00000000899edc00})}
+  0x000001d613564c90: 0001 49b8 | 00dc 9e89 | 0000 0000 | 488b 9424 | a800 0000 
+
+  0x000001d613564ca4: ;   {optimized virtual_call}
+  0x000001d613564ca4: 6666 90e8 
+
+  0x000001d613564ca8: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 179)
+                      ; - java.io.DataInputStream::readUTF@296 (line 627)
+  0x000001d613564ca8: d4c6 4c07 | 488b 8424 | a800 0000 
+
+  0x000001d613564cb4: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564cb4: 49b8 10e4 | 7b2a d601 | 0000 4983 | 8098 0400 
+
+  0x000001d613564cc4: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564cc4: 0001 49b8 | 98b8 442a | d601 0000 | 418b 90cc | 0000 0083 | c202 4189 | 90cc 0000 | 0081 e2fe 
+  0x000001d613564ce4: ff1f 0083 | fa00 0f84 | 4808 0000 | 488b 8424 | a800 0000 
+
+  0x000001d613564cf8: ;   {metadata(method data for {method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613564cf8: 49b8 98b8 | 442a d601 | 0000 4983 | 8010 0100 | 0001 448b | 8424 b000 | 0000 488b | 9424 a800 
+  0x000001d613564d18: 0000 0f1f 
+
+  0x000001d613564d1c: ;   {optimized virtual_call}
+  0x000001d613564d1c: 4400 00e8 
+
+  0x000001d613564d20: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*invokespecial append {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::append@2 (line 253)
+                      ; - java.io.DataInputStream::readUTF@301 (line 627)
+  0x000001d613564d20: 5cc6 4c07 | 488b 8424 | a800 0000 
+
+  0x000001d613564d2c: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564d2c: 48ba 10e4 | 7b2a d601 | 0000 4883 | 82d0 0400 
+
+  0x000001d613564d3c: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564d3c: 0001 48ba | 20c1 442a | d601 0000 | 448b 82cc | 0000 0041 | 83c0 0244 | 8982 cc00 | 0000 4181 
+  0x000001d613564d5c: e0fe ff1f | 0041 83f8 | 000f 84ee | 0700 0048 | 8b84 24a8 
+
+  0x000001d613564d70: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564d70: 0000 0048 | ba20 c144 | 2ad6 0100 | 0048 8382 | 1001 0000 
+
+  0x000001d613564d84: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564d84: 0148 ba48 | c444 2ad6 | 0100 0044 | 8b82 cc00 | 0000 4183 | c002 4489 | 82cc 0000 | 0041 81e0 
+  0x000001d613564da4: feff 1f00 | 4183 f800 | 0f84 c807 
+
+  0x000001d613564db0: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564db0: 0000 48ba | 48c4 442a | d601 0000 | ff82 2001 | 0000 488b | 8424 a800 | 0000 0fbe | 5010 83fa 
+  0x000001d613564dd0: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564dd0: 0048 ba48 | c444 2ad6 | 0100 0049 | b830 0100 | 0000 0000 | 000f 850a | 0000 0049 | b840 0100 
+  0x000001d613564df0: 0000 0000 | 004e 8b0c | 024d 8d49 | 014e 890c | 020f 851a 
+
+  0x000001d613564e04: ;   {metadata(method data for {method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613564e04: 0000 0048 | ba48 c444 | 2ad6 0100 | 00ff 8250 | 0100 00ba | 0100 0000 | e905 0000 | 00ba 0000 
+  0x000001d613564e24: 0000 83e2 | 0183 fa00 
+
+  0x000001d613564e2c: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564e2c: 48ba 20c1 | 442a d601 | 0000 49b8 | 4801 0000 | 0000 0000 | 0f84 0a00 | 0000 49b8 | 5801 0000 
+  0x000001d613564e4c: 0000 0000 | 4e8b 0c02 | 4d8d 4901 | 4e89 0c02 | 0f84 3f00 | 0000 8b50 | 1444 8b48 
+
+  0x000001d613564e68: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564e68: 0c49 b820 | c144 2ad6 | 0100 0049 | 8380 6801 | 0000 0141 | b800 0000 | 0066 0f1f 
+
+  0x000001d613564e84: ;   {static_call}
+  0x000001d613564e84: 4400 00e8 
+
+  0x000001d613564e88: ; ImmutableOopMap {[184]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@16 (line 453)
+                      ; - java.io.DataInputStream::readUTF@304 (line 627)
+  0x000001d613564e88: f4ca 4c07 
+
+  0x000001d613564e8c: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564e8c: 48ba 20c1 | 442a d601 | 0000 ff82 | 7801 0000 | e9c9 0000 | 008b 5014 | 448b 480c 
+
+  0x000001d613564ea8: ;   {metadata(method data for {method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613564ea8: 49b8 20c1 | 442a d601 | 0000 4983 | 8090 0100 | 0001 41b8 | 0000 0000 | 0f1f 8000 
+
+  0x000001d613564ec4: ;   {static_call}
+  0x000001d613564ec4: 0000 00e8 
+
+  0x000001d613564ec8: ; ImmutableOopMap {[184]=Oop }
+                      ;*invokestatic newString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.StringBuilder::toString@31 (line 454)
+                      ; - java.io.DataInputStream::readUTF@304 (line 627)
+  0x000001d613564ec8: b4ca 4c07 | e999 0000 
+
+  0x000001d613564ed0: ;   {metadata('java/lang/String')}
+  0x000001d613564ed0: 0048 ba58 | 1b04 0001 | 0000 0049 | 8b87 0801 | 0000 488d | 7818 493b | bf18 0100 | 000f 87a8 
+  0x000001d613564ef0: 0600 0049 | 89bf 0801 | 0000 48c7 | 0001 0000 | 0048 8bca | 48c1 e903 | 8948 0848 | 33c9 8948 
+  0x000001d613564f10: 0c48 33c9 | 4889 4810 
+
+  0x000001d613564f18: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564f18: 4c8b c049 | b910 e47b | 2ad6 0100 | 0049 8381 | 4807 0000 | 014c 8bc3 | 41b9 0000 | 0000 498b 
+  0x000001d613564f38: fb48 8bd0 | 4889 8424 | c000 0000 
+
+  0x000001d613564f44: ;   {optimized virtual_call}
+  0x000001d613564f44: 6666 90e8 
+
+  0x000001d613564f48: ; ImmutableOopMap {[192]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@497 (line 654)
+  0x000001d613564f48: 94c5 ffff | 488b 8424 | c000 0000 | 4881 c4e0 | 0000 005d 
+
+  0x000001d613564f5c: ;   {poll_return}
+  0x000001d613564f5c: 493b a750 | 0300 000f | 873f 0600 | 00c3 488b | b424 b800 | 0000 4c8b 
+
+  0x000001d613564f74: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564f74: c648 ba10 | e47b 2ad6 | 0100 0048 | 8382 0805 | 0000 014c | 8bc0 488b 
+
+  0x000001d613564f8c: ;   {optimized virtual_call}
+  0x000001d613564f8c: d666 90e8 
+
+  0x000001d613564f90: ; ImmutableOopMap {[184]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@307 (line 627)
+  0x000001d613564f90: ecc3 4c07 | 488b 8424 | b800 0000 | e988 0600 | 0048 8bb4 | 24a0 0000 | 004c 8bc6 
+
+  0x000001d613564fac: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564fac: 48ba 10e4 | 7b2a d601 | 0000 4883 | 8258 0600 | 0001 4c8b | c048 8bd6 
+
+  0x000001d613564fc4: ;   {optimized virtual_call}
+  0x000001d613564fc4: 6666 90e8 
+
+  0x000001d613564fc8: ; ImmutableOopMap {[160]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@421 (line 641)
+  0x000001d613564fc8: b4c3 4c07 | 488b 8424 | a000 0000 | e950 0600 | 0048 8bb4 | 2490 0000 | 004c 8bc6 
+
+  0x000001d613564fe4: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613564fe4: 48ba 10e4 | 7b2a d601 | 0000 4883 | 8238 0700 | 0001 4c8b | c048 8bd6 
+
+  0x000001d613564ffc: ;   {optimized virtual_call}
+  0x000001d613564ffc: 6666 90e8 
+
+  0x000001d613565000: ; ImmutableOopMap {[144]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@485 (line 649)
+  0x000001d613565000: 7cc3 4c07 | 488b 8424 | 9000 0000 | e918 0600 | 000f 1f80 | 0000 0000 
+
+  0x000001d613565018: ;   {no_reloc}
+  0x000001d613565018: e9b0 0500 | 0000 0000 | 0000 e9b0 | 0500 004c 
+
+  0x000001d613565028: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613565028: 8bc0 48ba | 10e4 7b2a | d601 0000 | 4883 8250 | 0500 0001 
+
+  0x000001d61356503c: ;   {oop("malformed input: partial character at end"{0x00000000899edba8})}
+  0x000001d61356503c: 49b8 a8db | 9e89 0000 | 0000 488b | d048 8984 | 24c8 0000 | 0066 0f1f 
+
+  0x000001d613565054: ;   {optimized virtual_call}
+  0x000001d613565054: 4400 00e8 
+
+  0x000001d613565058: ; ImmutableOopMap {[200]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@351 (line 636)
+  0x000001d613565058: 24c3 4c07 | 488b 8424 | c800 0000 | e9c0 0500 | 000f 1f80 | 0000 0000 
+
+  0x000001d613565070: ;   {no_reloc}
+  0x000001d613565070: e97e 0500 | 0000 0000 | 0000 e97e | 0500 004c 
+
+  0x000001d613565080: ;   {metadata(method data for {method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613565080: 8bc0 48ba | 10e4 7b2a | d601 0000 | 4883 8220 | 0400 0001 
+
+  0x000001d613565094: ;   {oop("malformed input: partial character at end"{0x00000000899edba8})}
+  0x000001d613565094: 49b8 a8db | 9e89 0000 | 0000 488b | d048 8984 | 24d0 0000 | 0066 0f1f 
+
+  0x000001d6135650ac: ;   {optimized virtual_call}
+  0x000001d6135650ac: 4400 00e8 
+
+  0x000001d6135650b0: ; ImmutableOopMap {[208]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@259 (line 623)
+  0x000001d6135650b0: ccc2 4c07 | 488b 8424 | d000 0000 | e968 0500 
+
+  0x000001d6135650c0: ;   {metadata({method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135650c0: 0049 ba90 | b27b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001d6135650d8: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d6135650d8: e8a3 4c57 
+
+  0x000001d6135650dc: ; ImmutableOopMap {rdx=Oop }
+                      ;*synchronization entry
+                      ; - java.io.DataInputStream::readUTF@-1 (line 583)
+  0x000001d6135650dc: 07e9 35e7 
+
+  0x000001d6135650e0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135650e0: ffff e8b9 
+
+  0x000001d6135650e4: ; ImmutableOopMap {rdx=Oop }
+                      ;*invokeinterface readUnsignedShort {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@1 (line 583)
+  0x000001d6135650e4: fb56 074c 
+
+  0x000001d6135650e8: ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x000001d6135650e8: 891c 24e8 
+
+  0x000001d6135650ec: ; ImmutableOopMap {r11=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@19 (line 586)
+  0x000001d6135650ec: b01f 5707 
+
+  0x000001d6135650f0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135650f0: e8ab fb56 
+
+  0x000001d6135650f4: ; ImmutableOopMap {r11=Oop r8=Oop }
+                      ;*getfield bytearr {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@26 (line 587)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135650f4: 07e8 a6fb 
+
+  0x000001d6135650f8: ; ImmutableOopMap {r11=Oop r8=Oop }
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@29 (line 587)
+                      ;   {runtime_call new_type_array Runtime1 stub}
+  0x000001d6135650f8: 5607 e881 
+
+  0x000001d6135650fc: ; ImmutableOopMap {r11=Oop r8=Oop }
+                      ;*newarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@39 (line 588)
+  0x000001d6135650fc: 0a57 07e9 | a8ea ffff | 418b 5810 | 4883 fb00 | 0f84 a8ea | ffff 4889 
+
+  0x000001d613565114: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001d613565114: 1c24 e865 | 5257 07e9 | 9aea ffff | 4883 f800 | 0f84 abea | ffff 4c89 
+
+  0x000001d61356512c: ;   {runtime_call g1_post_barrier_slow}
+  0x000001d61356512c: 0424 e84d | 5557 07e9 | 9dea ffff 
+
+  0x000001d613565138: ;   {runtime_call new_type_array Runtime1 stub}
+  0x000001d613565138: e843 0a57 
+
+  0x000001d61356513c: ; ImmutableOopMap {r11=Oop r8=Oop }
+                      ;*newarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@49 (line 589)
+  0x000001d61356513c: 07e9 1feb | ffff 418b | 5814 4883 | fb00 0f84 | 1feb ffff | 4889 1c24 
+
+  0x000001d613565154: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001d613565154: e827 5257 | 07e9 11eb | ffff 4883 | f800 0f84 | 22eb ffff | 4c89 0424 
+
+  0x000001d61356516c: ;   {runtime_call g1_post_barrier_slow}
+  0x000001d61356516c: e80f 5557 | 07e9 14eb 
+
+  0x000001d613565174: ;   {runtime_call new_type_array Runtime1 stub}
+  0x000001d613565174: ffff e805 
+
+  0x000001d613565178: ; ImmutableOopMap {r11=Oop }
+                      ;*newarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@70 (line 594)
+  0x000001d613565178: 0a57 07e9 | b6eb ffff 
+
+  0x000001d613565180: ;   {runtime_call new_type_array Runtime1 stub}
+  0x000001d613565180: e8fb 0957 
+
+  0x000001d613565184: ; ImmutableOopMap {r11=Oop r8=Oop }
+                      ;*newarray {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@74 (line 595)
+  0x000001d613565184: 07e9 3bec 
+
+  0x000001d613565188: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d613565188: ffff e811 
+
+  0x000001d61356518c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@101 (line 605)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d61356518c: fb56 07e8 
+
+  0x000001d613565190: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@101 (line 605)
+  0x000001d613565190: 0cfb 5607 | 4889 0424 | 4889 7c24 
+
+  0x000001d61356519c: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d61356519c: 08e8 fef1 
+
+  0x000001d6135651a0: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@101 (line 605)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135651a0: 5607 e8f9 
+
+  0x000001d6135651a4: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@130 (line 608)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135651a4: fa56 07e8 
+
+  0x000001d6135651a8: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@130 (line 608)
+  0x000001d6135651a8: f4fa 5607 | 4889 1424 | 4889 5c24 
+
+  0x000001d6135651b4: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d6135651b4: 08e8 e6f1 
+
+  0x000001d6135651b8: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@130 (line 608)
+                      ;   {metadata({method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135651b8: 5607 49ba | 90b2 7b2a | d601 0000 | 4c89 5424 | 0848 c704 | 2483 0000 
+
+  0x000001d6135651d0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d6135651d0: 00e8 aa4b 
+
+  0x000001d6135651d4: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@131 (line 608)
+  0x000001d6135651d4: 5707 e966 
+
+  0x000001d6135651d8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135651d8: edff ffe8 
+
+  0x000001d6135651dc: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@143 (line 612)
+  0x000001d6135651dc: c0fa 5607 
+
+  0x000001d6135651e0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d6135651e0: e8bb fa56 
+
+  0x000001d6135651e4: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@143 (line 612)
+  0x000001d6135651e4: 0748 8904 | 2448 897c 
+
+  0x000001d6135651ec: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d6135651ec: 2408 e8ad 
+
+  0x000001d6135651f0: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@143 (line 612)
+  0x000001d6135651f0: f156 0748 | 890c 2448 | 897c 2408 
+
+  0x000001d6135651fc: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d6135651fc: e89f f156 
+
+  0x000001d613565200: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@268 (line 625)
+  0x000001d613565200: 0748 890c | 2448 897c 
+
+  0x000001d613565208: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d613565208: 2408 e891 
+
+  0x000001d61356520c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@360 (line 638)
+  0x000001d61356520c: f156 074c | 890c 2448 | 897c 2408 
+
+  0x000001d613565218: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d613565218: e883 f156 
+
+  0x000001d61356521c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*baload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@368 (line 639)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d61356521c: 07e8 7efa 
+
+  0x000001d613565220: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@457 (line 643)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d613565220: 5607 e879 
+
+  0x000001d613565224: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@457 (line 643)
+  0x000001d613565224: fa56 074c | 891c 2448 | 895c 2408 
+
+  0x000001d613565230: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d613565230: e86b f156 
+
+  0x000001d613565234: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@457 (line 643)
+                      ;   {metadata({method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d613565234: 0749 ba90 | b27b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ca01 0000 
+
+  0x000001d61356524c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356524c: e82f 4b57 
+
+  0x000001d613565250: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@458 (line 646)
+  0x000001d613565250: 07e9 32f1 
+
+  0x000001d613565254: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d613565254: ffff e845 
+
+  0x000001d613565258: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@332 (line 629)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d613565258: fa56 07e8 
+
+  0x000001d61356525c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@332 (line 629)
+  0x000001d61356525c: 40fa 5607 | 4c89 1c24 | 4889 5c24 
+
+  0x000001d613565268: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d613565268: 08e8 32f1 
+
+  0x000001d61356526c: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@332 (line 629)
+                      ;   {metadata({method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d61356526c: 5607 49ba | 90b2 7b2a | d601 0000 | 4c89 5424 | 0848 c704 | 244d 0100 
+
+  0x000001d613565284: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d613565284: 00e8 f64a 
+
+  0x000001d613565288: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@333 (line 631)
+  0x000001d613565288: 5707 e968 
+
+  0x000001d61356528c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d61356528c: f1ff ffe8 
+
+  0x000001d613565290: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@240 (line 617)
+  0x000001d613565290: 0cfa 5607 
+
+  0x000001d613565294: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001d613565294: e807 fa56 
+
+  0x000001d613565298: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@240 (line 617)
+  0x000001d613565298: 074c 891c | 2448 895c 
+
+  0x000001d6135652a0: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001d6135652a0: 2408 e8f9 
+
+  0x000001d6135652a4: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*castore {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@240 (line 617)
+                      ;   {metadata({method} {0x000001d62a7bb298} 'readUTF' '(Ljava/io/DataInput;)Ljava/lang/String;' in 'java/io/DataInputStream')}
+  0x000001d6135652a4: f056 0749 | ba90 b27b | 2ad6 0100 | 004c 8954 | 2408 48c7 | 0424 f100 
+
+  0x000001d6135652bc: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d6135652bc: 0000 e8bd 
+
+  0x000001d6135652c0: ; ImmutableOopMap {rbx=Oop rdi=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@241 (line 618)
+  0x000001d6135652c0: 4a57 07e9 | 98f1 ffff 
+
+  0x000001d6135652c8: ;   {metadata(NULL)}
+  0x000001d6135652c8: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x000001d6135652d4: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135652d4: 0f05 0ae8 
+
+  0x000001d6135652d8: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@461 (line 649)
+  0x000001d6135652d8: 243a 5707 | e9af f1ff | ff48 8bd2 
+
+  0x000001d6135652e4: ;   {runtime_call new_instance Runtime1 stub}
+  0x000001d6135652e4: e897 ff56 
+
+  0x000001d6135652e8: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@461 (line 649)
+  0x000001d6135652e8: 07e9 b1f1 
+
+  0x000001d6135652ec: ;   {metadata(NULL)}
+  0x000001d6135652ec: ffff 48ba | 0000 0000 | 0000 0000 | b800 0f05 
+
+  0x000001d6135652fc: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135652fc: 0ae8 fe39 
+
+  0x000001d613565300: ; ImmutableOopMap {rax=Oop [144]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@465 (line 649)
+  0x000001d613565300: 5707 e9a1 | f1ff ff48 
+
+  0x000001d613565308: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x000001d613565308: 8bd2 e871 
+
+  0x000001d61356530c: ; ImmutableOopMap {[144]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@465 (line 649)
+  0x000001d61356530c: 0257 07e9 | dbf1 ffff 
+
+  0x000001d613565314: ;   {metadata({method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613565314: 49ba e051 | 0b2a d601 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001d613565328: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d613565328: ffff ffe8 
+
+  0x000001d61356532c: ; ImmutableOopMap {[144]=Oop rax=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::<init>@-1 (line 106)
+                      ; - java.io.DataInputStream::readUTF@469 (line 649)
+  0x000001d61356532c: 504a 5707 | e9f9 f1ff 
+
+  0x000001d613565334: ;   {metadata({method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565334: ff49 ba48 | 560b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001d61356534c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356534c: e82f 4a57 
+
+  0x000001d613565350: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 179)
+                      ; - java.io.DataInputStream::readUTF@474 (line 649)
+  0x000001d613565350: 07e9 4af2 
+
+  0x000001d613565354: ;   {metadata({method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565354: ffff 49ba | 385c 0b2a | d601 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001d61356536c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356536c: ffe8 0e4a 
+
+  0x000001d613565370: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 253)
+                      ; - java.io.DataInputStream::readUTF@479 (line 649)
+  0x000001d613565370: 5707 e9a1 
+
+  0x000001d613565374: ;   {metadata({method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613565374: f2ff ff49 | bad0 6e0b | 2ad6 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001d61356538c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356538c: ffff e8ed 
+
+  0x000001d613565390: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::toString@-1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@482 (line 649)
+  0x000001d613565390: 4957 07e9 | fbf2 ffff 
+
+  0x000001d613565398: ;   {metadata({method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613565398: 49ba 202e | 0b2a d601 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001d6135653ac: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d6135653ac: ffff ffe8 
+
+  0x000001d6135653b0: ; ImmutableOopMap {[128]=Oop [144]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.AbstractStringBuilder::isLatin1@-1 (line 1677)
+                      ; - java.lang.StringBuilder::toString@1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@482 (line 649)
+  0x000001d6135653b0: cc49 5707 | e921 f3ff 
+
+  0x000001d6135653b8: ;   {metadata(NULL)}
+  0x000001d6135653b8: ff48 ba00 | 0000 0000 | 0000 00b8 | 000f 050a 
+
+  0x000001d6135653c8: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135653c8: e833 3957 
+
+  0x000001d6135653cc: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@395 (line 641)
+  0x000001d6135653cc: 07e9 2ef4 | ffff 488b 
+
+  0x000001d6135653d4: ;   {runtime_call new_instance Runtime1 stub}
+  0x000001d6135653d4: d2e8 a6fe 
+
+  0x000001d6135653d8: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@395 (line 641)
+  0x000001d6135653d8: 5607 e930 
+
+  0x000001d6135653dc: ;   {metadata(NULL)}
+  0x000001d6135653dc: f4ff ff48 | ba00 0000 | 0000 0000 | 00b8 000f 
+
+  0x000001d6135653ec: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135653ec: 050a e80d 
+
+  0x000001d6135653f0: ; ImmutableOopMap {rax=Oop [160]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@399 (line 641)
+  0x000001d6135653f0: 3957 07e9 | 20f4 ffff 
+
+  0x000001d6135653f8: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x000001d6135653f8: 488b d2e8 
+
+  0x000001d6135653fc: ; ImmutableOopMap {[160]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@399 (line 641)
+  0x000001d6135653fc: 8001 5707 | e95a f4ff 
+
+  0x000001d613565404: ;   {metadata({method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d613565404: ff49 bae0 | 510b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001d61356541c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356541c: e85f 4957 
+
+  0x000001d613565420: ; ImmutableOopMap {[160]=Oop rax=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::<init>@-1 (line 106)
+                      ; - java.io.DataInputStream::readUTF@403 (line 641)
+  0x000001d613565420: 07e9 78f4 
+
+  0x000001d613565424: ;   {metadata({method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565424: ffff 49ba | 4856 0b2a | d601 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001d61356543c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356543c: ffe8 3e49 
+
+  0x000001d613565440: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 179)
+                      ; - java.io.DataInputStream::readUTF@408 (line 641)
+  0x000001d613565440: 5707 e9c9 
+
+  0x000001d613565444: ;   {metadata({method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565444: f4ff ff49 | ba38 5c0b | 2ad6 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001d61356545c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356545c: ffff e81d 
+
+  0x000001d613565460: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 253)
+                      ; - java.io.DataInputStream::readUTF@415 (line 641)
+  0x000001d613565460: 4957 07e9 | 20f5 ffff 
+
+  0x000001d613565468: ;   {metadata({method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613565468: 49ba d06e | 0b2a d601 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001d61356547c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356547c: ffff ffe8 
+
+  0x000001d613565480: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::toString@-1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@418 (line 641)
+  0x000001d613565480: fc48 5707 | e972 f5ff 
+
+  0x000001d613565488: ;   {metadata({method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613565488: ff49 ba20 | 2e0b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001d6135654a0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d6135654a0: e8db 4857 
+
+  0x000001d6135654a4: ; ImmutableOopMap {[160]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.AbstractStringBuilder::isLatin1@-1 (line 1677)
+                      ; - java.lang.StringBuilder::toString@1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@418 (line 641)
+  0x000001d6135654a4: 07e9 98f5 
+
+  0x000001d6135654a8: ;   {metadata(NULL)}
+  0x000001d6135654a8: ffff 48ba | 0000 0000 | 0000 0000 | b800 0f05 
+
+  0x000001d6135654b8: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135654b8: 0ae8 4238 
+
+  0x000001d6135654bc: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@283 (line 627)
+  0x000001d6135654bc: 5707 e9a5 | f6ff ff48 
+
+  0x000001d6135654c4: ;   {runtime_call new_instance Runtime1 stub}
+  0x000001d6135654c4: 8bd2 e8b5 
+
+  0x000001d6135654c8: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@283 (line 627)
+  0x000001d6135654c8: fd56 07e9 | a7f6 ffff 
+
+  0x000001d6135654d0: ;   {metadata(NULL)}
+  0x000001d6135654d0: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x000001d6135654dc: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135654dc: 0f05 0ae8 
+
+  0x000001d6135654e0: ; ImmutableOopMap {rax=Oop [184]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@287 (line 627)
+  0x000001d6135654e0: 1c38 5707 | e997 f6ff | ff48 8bd2 
+
+  0x000001d6135654ec: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x000001d6135654ec: e88f 0057 
+
+  0x000001d6135654f0: ; ImmutableOopMap {[184]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@287 (line 627)
+  0x000001d6135654f0: 07e9 d1f6 
+
+  0x000001d6135654f4: ;   {metadata({method} {0x000001d62a0b51e8} '<init>' '()V' in 'java/lang/StringBuilder')}
+  0x000001d6135654f4: ffff 49ba | e051 0b2a | d601 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001d61356550c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356550c: ffe8 6e48 
+
+  0x000001d613565510: ; ImmutableOopMap {[184]=Oop rax=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::<init>@-1 (line 106)
+                      ; - java.io.DataInputStream::readUTF@291 (line 627)
+  0x000001d613565510: 5707 e9ef 
+
+  0x000001d613565514: ;   {metadata({method} {0x000001d62a0b5650} 'append' '(Ljava/lang/String;)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565514: f6ff ff49 | ba48 560b | 2ad6 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001d61356552c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356552c: ffff e84d 
+
+  0x000001d613565530: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 179)
+                      ; - java.io.DataInputStream::readUTF@296 (line 627)
+  0x000001d613565530: 4857 07e9 | 40f7 ffff 
+
+  0x000001d613565538: ;   {metadata({method} {0x000001d62a0b5c40} 'append' '(I)Ljava/lang/StringBuilder;' in 'java/lang/StringBuilder')}
+  0x000001d613565538: 49ba 385c | 0b2a d601 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001d61356554c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d61356554c: ffff ffe8 
+
+  0x000001d613565550: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::append@-1 (line 253)
+                      ; - java.io.DataInputStream::readUTF@301 (line 627)
+  0x000001d613565550: 2c48 5707 | e997 f7ff 
+
+  0x000001d613565558: ;   {metadata({method} {0x000001d62a0b6ed8} 'toString' '()Ljava/lang/String;' in 'java/lang/StringBuilder')}
+  0x000001d613565558: ff49 bad0 | 6e0b 2ad6 | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001d613565570: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d613565570: e80b 4857 
+
+  0x000001d613565574: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.StringBuilder::toString@-1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@304 (line 627)
+  0x000001d613565574: 07e9 f1f7 
+
+  0x000001d613565578: ;   {metadata({method} {0x000001d62a0b2e28} 'isLatin1' '()Z' in 'java/lang/AbstractStringBuilder')}
+  0x000001d613565578: ffff 49ba | 202e 0b2a | d601 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001d613565590: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001d613565590: ffe8 ea47 
+
+  0x000001d613565594: ; ImmutableOopMap {[184]=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.AbstractStringBuilder::isLatin1@-1 (line 1677)
+                      ; - java.lang.StringBuilder::toString@1 (line 453)
+                      ; - java.io.DataInputStream::readUTF@304 (line 627)
+  0x000001d613565594: 5707 e917 | f8ff ff48 
+
+  0x000001d61356559c: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x000001d61356559c: 8bd2 e8dd 
+
+  0x000001d6135655a0: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@489 (line 654)
+  0x000001d6135655a0: ff56 07e9 | 70f9 ffff 
+
+  0x000001d6135655a8: ;   {internal_word}
+  0x000001d6135655a8: 49ba 5c4f | 5613 d601 | 0000 4d89 | 9768 0300 
+
+  0x000001d6135655b8: ;   {runtime_call SafepointBlob}
+  0x000001d6135655b8: 00e9 4224 
+
+  0x000001d6135655bc: ;   {metadata(NULL)}
+  0x000001d6135655bc: 4d07 48ba | 0000 0000 | 0000 0000 | b800 0f05 
+
+  0x000001d6135655cc: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135655cc: 0ae8 2e37 
+
+  0x000001d6135655d0: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@345 (line 636)
+  0x000001d6135655d0: 5707 e941 | faff ff48 
+
+  0x000001d6135655d8: ;   {runtime_call new_instance Runtime1 stub}
+  0x000001d6135655d8: 8bd2 e8a1 
+
+  0x000001d6135655dc: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@345 (line 636)
+  0x000001d6135655dc: fc56 07e9 | 43fa ffff 
+
+  0x000001d6135655e4: ;   {metadata(NULL)}
+  0x000001d6135655e4: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x000001d6135655f0: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001d6135655f0: 0f05 0ae8 
+
+  0x000001d6135655f4: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.io.DataInputStream::readUTF@253 (line 623)
+  0x000001d6135655f4: 0837 5707 | e973 faff | ff48 8bd2 
+
+  0x000001d613565600: ;   {runtime_call new_instance Runtime1 stub}
+  0x000001d613565600: e87b fc56 
+
+  0x000001d613565604: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.io.DataInputStream::readUTF@253 (line 623)
+  0x000001d613565604: 07e9 75fa | ffff 9090 | 498b 87e0 | 0300 0049 | c787 e003 | 0000 0000 | 0000 49c7 | 87e8 0300 
+  0x000001d613565624: 0000 0000 | 0048 81c4 | e000 0000 
+
+  0x000001d613565630: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x000001d613565630: 5de9 ca16 | 4e07 f4f4 | f4f4 f4f4 | f4f4 f4f4 
+[Stub Code]
+  0x000001d613565640: ;   {no_reloc}
+  0x000001d613565640: 0f1f 4400 
+
+  0x000001d613565644: ;   {static_stub}
+  0x000001d613565644: 0048 bb00 | 0000 0000 
+
+  0x000001d61356564c: ;   {runtime_call}
+  0x000001d61356564c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565654: ;   {static_stub}
+  0x000001d613565654: 9048 bb00 | 0000 0000 
+
+  0x000001d61356565c: ;   {runtime_call}
+  0x000001d61356565c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565664: ;   {static_stub}
+  0x000001d613565664: 9048 bb00 | 0000 0000 
+
+  0x000001d61356566c: ;   {runtime_call}
+  0x000001d61356566c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565674: ;   {static_stub}
+  0x000001d613565674: 9048 bb00 | 0000 0000 
+
+  0x000001d61356567c: ;   {runtime_call}
+  0x000001d61356567c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565684: ;   {static_stub}
+  0x000001d613565684: 9048 bb00 | 0000 0000 
+
+  0x000001d61356568c: ;   {runtime_call}
+  0x000001d61356568c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565694: ;   {static_stub}
+  0x000001d613565694: 9048 bb00 | 0000 0000 
+
+  0x000001d61356569c: ;   {runtime_call}
+  0x000001d61356569c: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656a4: ;   {static_stub}
+  0x000001d6135656a4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656ac: ;   {runtime_call}
+  0x000001d6135656ac: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656b4: ;   {static_stub}
+  0x000001d6135656b4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656bc: ;   {runtime_call}
+  0x000001d6135656bc: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656c4: ;   {static_stub}
+  0x000001d6135656c4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656cc: ;   {runtime_call}
+  0x000001d6135656cc: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656d4: ;   {static_stub}
+  0x000001d6135656d4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656dc: ;   {runtime_call}
+  0x000001d6135656dc: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656e4: ;   {static_stub}
+  0x000001d6135656e4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656ec: ;   {runtime_call}
+  0x000001d6135656ec: 0000 00e9 | fbff ffff 
+
+  0x000001d6135656f4: ;   {static_stub}
+  0x000001d6135656f4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135656fc: ;   {runtime_call}
+  0x000001d6135656fc: 0000 00e9 | fbff ffff 
+
+  0x000001d613565704: ;   {static_stub}
+  0x000001d613565704: 9048 bb00 | 0000 0000 
+
+  0x000001d61356570c: ;   {runtime_call}
+  0x000001d61356570c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565714: ;   {static_stub}
+  0x000001d613565714: 9048 bb00 | 0000 0000 
+
+  0x000001d61356571c: ;   {runtime_call}
+  0x000001d61356571c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565724: ;   {static_stub}
+  0x000001d613565724: 9048 bb00 | 0000 0000 
+
+  0x000001d61356572c: ;   {runtime_call}
+  0x000001d61356572c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565734: ;   {static_stub}
+  0x000001d613565734: 9048 bb00 | 0000 0000 
+
+  0x000001d61356573c: ;   {runtime_call}
+  0x000001d61356573c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565744: ;   {static_stub}
+  0x000001d613565744: 9048 bb00 | 0000 0000 
+
+  0x000001d61356574c: ;   {runtime_call}
+  0x000001d61356574c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565754: ;   {static_stub}
+  0x000001d613565754: 9048 bb00 | 0000 0000 
+
+  0x000001d61356575c: ;   {runtime_call}
+  0x000001d61356575c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565764: ;   {static_stub}
+  0x000001d613565764: 9048 bb00 | 0000 0000 
+
+  0x000001d61356576c: ;   {runtime_call}
+  0x000001d61356576c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565774: ;   {static_stub}
+  0x000001d613565774: 9048 bb00 | 0000 0000 
+
+  0x000001d61356577c: ;   {runtime_call}
+  0x000001d61356577c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565784: ;   {static_stub}
+  0x000001d613565784: 9048 bb00 | 0000 0000 
+
+  0x000001d61356578c: ;   {runtime_call}
+  0x000001d61356578c: 0000 00e9 | fbff ffff 
+
+  0x000001d613565794: ;   {static_stub}
+  0x000001d613565794: 9048 bb00 | 0000 0000 
+
+  0x000001d61356579c: ;   {runtime_call}
+  0x000001d61356579c: 0000 00e9 | fbff ffff 
+
+  0x000001d6135657a4: ;   {static_stub}
+  0x000001d6135657a4: 9048 bb00 | 0000 0000 
+
+  0x000001d6135657ac: ;   {runtime_call}
+  0x000001d6135657ac: 0000 00e9 | fbff ffff 
+[Exception Handler]
+  0x000001d6135657b4: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x000001d6135657b4: e8c7 1257 
+
+  0x000001d6135657b8: ;   {external_word}
+  0x000001d6135657b8: 0748 b940 | 9a9f 59ff | 7f00 0048 
+
+  0x000001d6135657c4: ;   {runtime_call}
+  0x000001d6135657c4: 83e4 f049 | ba60 2d68 | 59ff 7f00 | 0041 ffd2 
+
+  0x000001d6135657d4: ;   {section_word}
+  0x000001d6135657d4: f449 bad5 | 5756 13d6 | 0100 0041 
+
+  0x000001d6135657e0: ;   {runtime_call DeoptimizationBlob}
+  0x000001d6135657e0: 52e9 ba14 | 4d07 f4f4 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000001d62e2a5b80, length=12, elements={
+0x000001d60fde5210, 0x000001d629d2d260, 0x000001d629d2dff0, 0x000001d629d19c70,
+0x000001d62e027fd0, 0x000001d62e0288a0, 0x000001d62e029170, 0x000001d62e046d40,
+0x000001d62e049660, 0x000001d62e04c760, 0x000001d62e1b6c30, 0x000001d62e285210
+}
+
+Java Threads: ( => current thread )
+=>0x000001d60fde5210 JavaThread "main" [_thread_in_vm, id=10292, stack(0x000000507e100000,0x000000507e200000)]
+  0x000001d629d2d260 JavaThread "Reference Handler" daemon [_thread_blocked, id=3132, stack(0x000000507e800000,0x000000507e900000)]
+  0x000001d629d2dff0 JavaThread "Finalizer" daemon [_thread_blocked, id=11788, stack(0x000000507e900000,0x000000507ea00000)]
+  0x000001d629d19c70 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=14284, stack(0x000000507ea00000,0x000000507eb00000)]
+  0x000001d62e027fd0 JavaThread "Attach Listener" daemon [_thread_blocked, id=4664, stack(0x000000507eb00000,0x000000507ec00000)]
+  0x000001d62e0288a0 JavaThread "Service Thread" daemon [_thread_blocked, id=12824, stack(0x000000507ec00000,0x000000507ed00000)]
+  0x000001d62e029170 JavaThread "Monitor Deflation Thread" daemon [_thread_blocked, id=17280, stack(0x000000507ed00000,0x000000507ee00000)]
+  0x000001d62e046d40 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=17328, stack(0x000000507ee00000,0x000000507ef00000)]
+  0x000001d62e049660 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=19904, stack(0x000000507ef00000,0x000000507f000000)]
+  0x000001d62e04c760 JavaThread "Sweeper thread" daemon [_thread_blocked, id=19552, stack(0x000000507f000000,0x000000507f100000)]
+  0x000001d62e1b6c30 JavaThread "Common-Cleaner" daemon [_thread_blocked, id=19460, stack(0x000000507f100000,0x000000507f200000)]
+  0x000001d62e285210 JavaThread "Notification Thread" daemon [_thread_blocked, id=8436, stack(0x000000507f200000,0x000000507f300000)]
+
+Other Threads:
+  0x000001d629d01880 VMThread "VM Thread" [stack: 0x000000507e700000,0x000000507e800000] [id=6588]
+  0x000001d62e2856f0 WatcherThread [stack: 0x000000507f300000,0x000000507f400000] [id=8324]
+  0x000001d60fe40370 GCTaskThread "GC Thread#0" [stack: 0x000000507e200000,0x000000507e300000] [id=8380]
+  0x000001d60fe50dd0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000507e300000,0x000000507e400000] [id=13936]
+  0x000001d60fe51ea0 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000507e400000,0x000000507e500000] [id=8548]
+  0x000001d60fe9eb80 ConcurrentGCThread "G1 Refine#0" [stack: 0x000000507e500000,0x000000507e600000] [id=11628]
+  0x000001d629b72a20 ConcurrentGCThread "G1 Service" [stack: 0x000000507e600000,0x000000507e700000] [id=7588]
+
+Threads with active compile tasks:
+C1 CompilerThread0     1106  483       3       java.lang.String::compareTo (63 bytes)
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000001d60fdde180] Metaspace_lock - owner thread: 0x000001d60fde5210
+[0x000001d60fde16e0] MethodData_lock - owner thread: 0x000001d60fde5210
+
+Heap address: 0x0000000082000000, size: 2016 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) not mapped
+Compressed class space mapped at: 0x0000000100000000-0x0000000140000000, reserved size: 1073741824
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3, Narrow klass range: 0x140000000
+
+GC Precious Log:
+ CPUs: 8 total, 8 available
+ Memory: 8059M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 126M
+ Heap Max Capacity: 2016M
+ Pre-touch: Disabled
+ Parallel Workers: 8
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 8
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total 129024K, used 5120K [0x0000000082000000, 0x0000000100000000)
+  region size 1024K, 7 young (7168K), 0 survivors (0K)
+ Metaspace       used 8353K, committed 8448K, reserved 1114112K
+  class space    used 736K, committed 768K, reserved 1048576K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, OA=open archive, CA=closed archive, TAMS=top-at-mark-start (previous, next)
+|   0|0x0000000082000000, 0x0000000082000000, 0x0000000082100000|  0%| F|  |TAMS 0x0000000082000000, 0x0000000082000000| Untracked 
+|   1|0x0000000082100000, 0x0000000082100000, 0x0000000082200000|  0%| F|  |TAMS 0x0000000082100000, 0x0000000082100000| Untracked 
+|   2|0x0000000082200000, 0x0000000082200000, 0x0000000082300000|  0%| F|  |TAMS 0x0000000082200000, 0x0000000082200000| Untracked 
+|   3|0x0000000082300000, 0x0000000082300000, 0x0000000082400000|  0%| F|  |TAMS 0x0000000082300000, 0x0000000082300000| Untracked 
+|   4|0x0000000082400000, 0x0000000082400000, 0x0000000082500000|  0%| F|  |TAMS 0x0000000082400000, 0x0000000082400000| Untracked 
+|   5|0x0000000082500000, 0x0000000082500000, 0x0000000082600000|  0%| F|  |TAMS 0x0000000082500000, 0x0000000082500000| Untracked 
+|   6|0x0000000082600000, 0x0000000082600000, 0x0000000082700000|  0%| F|  |TAMS 0x0000000082600000, 0x0000000082600000| Untracked 
+|   7|0x0000000082700000, 0x0000000082700000, 0x0000000082800000|  0%| F|  |TAMS 0x0000000082700000, 0x0000000082700000| Untracked 
+|   8|0x0000000082800000, 0x0000000082800000, 0x0000000082900000|  0%| F|  |TAMS 0x0000000082800000, 0x0000000082800000| Untracked 
+|   9|0x0000000082900000, 0x0000000082900000, 0x0000000082a00000|  0%| F|  |TAMS 0x0000000082900000, 0x0000000082900000| Untracked 
+|  10|0x0000000082a00000, 0x0000000082a00000, 0x0000000082b00000|  0%| F|  |TAMS 0x0000000082a00000, 0x0000000082a00000| Untracked 
+|  11|0x0000000082b00000, 0x0000000082b00000, 0x0000000082c00000|  0%| F|  |TAMS 0x0000000082b00000, 0x0000000082b00000| Untracked 
+|  12|0x0000000082c00000, 0x0000000082c00000, 0x0000000082d00000|  0%| F|  |TAMS 0x0000000082c00000, 0x0000000082c00000| Untracked 
+|  13|0x0000000082d00000, 0x0000000082d00000, 0x0000000082e00000|  0%| F|  |TAMS 0x0000000082d00000, 0x0000000082d00000| Untracked 
+|  14|0x0000000082e00000, 0x0000000082e00000, 0x0000000082f00000|  0%| F|  |TAMS 0x0000000082e00000, 0x0000000082e00000| Untracked 
+|  15|0x0000000082f00000, 0x0000000082f00000, 0x0000000083000000|  0%| F|  |TAMS 0x0000000082f00000, 0x0000000082f00000| Untracked 
+|  16|0x0000000083000000, 0x0000000083000000, 0x0000000083100000|  0%| F|  |TAMS 0x0000000083000000, 0x0000000083000000| Untracked 
+|  17|0x0000000083100000, 0x0000000083100000, 0x0000000083200000|  0%| F|  |TAMS 0x0000000083100000, 0x0000000083100000| Untracked 
+|  18|0x0000000083200000, 0x0000000083200000, 0x0000000083300000|  0%| F|  |TAMS 0x0000000083200000, 0x0000000083200000| Untracked 
+|  19|0x0000000083300000, 0x0000000083300000, 0x0000000083400000|  0%| F|  |TAMS 0x0000000083300000, 0x0000000083300000| Untracked 
+|  20|0x0000000083400000, 0x0000000083400000, 0x0000000083500000|  0%| F|  |TAMS 0x0000000083400000, 0x0000000083400000| Untracked 
+|  21|0x0000000083500000, 0x0000000083500000, 0x0000000083600000|  0%| F|  |TAMS 0x0000000083500000, 0x0000000083500000| Untracked 
+|  22|0x0000000083600000, 0x0000000083600000, 0x0000000083700000|  0%| F|  |TAMS 0x0000000083600000, 0x0000000083600000| Untracked 
+|  23|0x0000000083700000, 0x0000000083700000, 0x0000000083800000|  0%| F|  |TAMS 0x0000000083700000, 0x0000000083700000| Untracked 
+|  24|0x0000000083800000, 0x0000000083800000, 0x0000000083900000|  0%| F|  |TAMS 0x0000000083800000, 0x0000000083800000| Untracked 
+|  25|0x0000000083900000, 0x0000000083900000, 0x0000000083a00000|  0%| F|  |TAMS 0x0000000083900000, 0x0000000083900000| Untracked 
+|  26|0x0000000083a00000, 0x0000000083a00000, 0x0000000083b00000|  0%| F|  |TAMS 0x0000000083a00000, 0x0000000083a00000| Untracked 
+|  27|0x0000000083b00000, 0x0000000083b00000, 0x0000000083c00000|  0%| F|  |TAMS 0x0000000083b00000, 0x0000000083b00000| Untracked 
+|  28|0x0000000083c00000, 0x0000000083c00000, 0x0000000083d00000|  0%| F|  |TAMS 0x0000000083c00000, 0x0000000083c00000| Untracked 
+|  29|0x0000000083d00000, 0x0000000083d00000, 0x0000000083e00000|  0%| F|  |TAMS 0x0000000083d00000, 0x0000000083d00000| Untracked 
+|  30|0x0000000083e00000, 0x0000000083e00000, 0x0000000083f00000|  0%| F|  |TAMS 0x0000000083e00000, 0x0000000083e00000| Untracked 
+|  31|0x0000000083f00000, 0x0000000083f00000, 0x0000000084000000|  0%| F|  |TAMS 0x0000000083f00000, 0x0000000083f00000| Untracked 
+|  32|0x0000000084000000, 0x0000000084000000, 0x0000000084100000|  0%| F|  |TAMS 0x0000000084000000, 0x0000000084000000| Untracked 
+|  33|0x0000000084100000, 0x0000000084100000, 0x0000000084200000|  0%| F|  |TAMS 0x0000000084100000, 0x0000000084100000| Untracked 
+|  34|0x0000000084200000, 0x0000000084200000, 0x0000000084300000|  0%| F|  |TAMS 0x0000000084200000, 0x0000000084200000| Untracked 
+|  35|0x0000000084300000, 0x0000000084300000, 0x0000000084400000|  0%| F|  |TAMS 0x0000000084300000, 0x0000000084300000| Untracked 
+|  36|0x0000000084400000, 0x0000000084400000, 0x0000000084500000|  0%| F|  |TAMS 0x0000000084400000, 0x0000000084400000| Untracked 
+|  37|0x0000000084500000, 0x0000000084500000, 0x0000000084600000|  0%| F|  |TAMS 0x0000000084500000, 0x0000000084500000| Untracked 
+|  38|0x0000000084600000, 0x0000000084600000, 0x0000000084700000|  0%| F|  |TAMS 0x0000000084600000, 0x0000000084600000| Untracked 
+|  39|0x0000000084700000, 0x0000000084700000, 0x0000000084800000|  0%| F|  |TAMS 0x0000000084700000, 0x0000000084700000| Untracked 
+|  40|0x0000000084800000, 0x0000000084800000, 0x0000000084900000|  0%| F|  |TAMS 0x0000000084800000, 0x0000000084800000| Untracked 
+|  41|0x0000000084900000, 0x0000000084900000, 0x0000000084a00000|  0%| F|  |TAMS 0x0000000084900000, 0x0000000084900000| Untracked 
+|  42|0x0000000084a00000, 0x0000000084a00000, 0x0000000084b00000|  0%| F|  |TAMS 0x0000000084a00000, 0x0000000084a00000| Untracked 
+|  43|0x0000000084b00000, 0x0000000084b00000, 0x0000000084c00000|  0%| F|  |TAMS 0x0000000084b00000, 0x0000000084b00000| Untracked 
+|  44|0x0000000084c00000, 0x0000000084c00000, 0x0000000084d00000|  0%| F|  |TAMS 0x0000000084c00000, 0x0000000084c00000| Untracked 
+|  45|0x0000000084d00000, 0x0000000084d00000, 0x0000000084e00000|  0%| F|  |TAMS 0x0000000084d00000, 0x0000000084d00000| Untracked 
+|  46|0x0000000084e00000, 0x0000000084e00000, 0x0000000084f00000|  0%| F|  |TAMS 0x0000000084e00000, 0x0000000084e00000| Untracked 
+|  47|0x0000000084f00000, 0x0000000084f00000, 0x0000000085000000|  0%| F|  |TAMS 0x0000000084f00000, 0x0000000084f00000| Untracked 
+|  48|0x0000000085000000, 0x0000000085000000, 0x0000000085100000|  0%| F|  |TAMS 0x0000000085000000, 0x0000000085000000| Untracked 
+|  49|0x0000000085100000, 0x0000000085100000, 0x0000000085200000|  0%| F|  |TAMS 0x0000000085100000, 0x0000000085100000| Untracked 
+|  50|0x0000000085200000, 0x0000000085200000, 0x0000000085300000|  0%| F|  |TAMS 0x0000000085200000, 0x0000000085200000| Untracked 
+|  51|0x0000000085300000, 0x0000000085300000, 0x0000000085400000|  0%| F|  |TAMS 0x0000000085300000, 0x0000000085300000| Untracked 
+|  52|0x0000000085400000, 0x0000000085400000, 0x0000000085500000|  0%| F|  |TAMS 0x0000000085400000, 0x0000000085400000| Untracked 
+|  53|0x0000000085500000, 0x0000000085500000, 0x0000000085600000|  0%| F|  |TAMS 0x0000000085500000, 0x0000000085500000| Untracked 
+|  54|0x0000000085600000, 0x0000000085600000, 0x0000000085700000|  0%| F|  |TAMS 0x0000000085600000, 0x0000000085600000| Untracked 
+|  55|0x0000000085700000, 0x0000000085700000, 0x0000000085800000|  0%| F|  |TAMS 0x0000000085700000, 0x0000000085700000| Untracked 
+|  56|0x0000000085800000, 0x0000000085800000, 0x0000000085900000|  0%| F|  |TAMS 0x0000000085800000, 0x0000000085800000| Untracked 
+|  57|0x0000000085900000, 0x0000000085900000, 0x0000000085a00000|  0%| F|  |TAMS 0x0000000085900000, 0x0000000085900000| Untracked 
+|  58|0x0000000085a00000, 0x0000000085a00000, 0x0000000085b00000|  0%| F|  |TAMS 0x0000000085a00000, 0x0000000085a00000| Untracked 
+|  59|0x0000000085b00000, 0x0000000085b00000, 0x0000000085c00000|  0%| F|  |TAMS 0x0000000085b00000, 0x0000000085b00000| Untracked 
+|  60|0x0000000085c00000, 0x0000000085c00000, 0x0000000085d00000|  0%| F|  |TAMS 0x0000000085c00000, 0x0000000085c00000| Untracked 
+|  61|0x0000000085d00000, 0x0000000085d00000, 0x0000000085e00000|  0%| F|  |TAMS 0x0000000085d00000, 0x0000000085d00000| Untracked 
+|  62|0x0000000085e00000, 0x0000000085e00000, 0x0000000085f00000|  0%| F|  |TAMS 0x0000000085e00000, 0x0000000085e00000| Untracked 
+|  63|0x0000000085f00000, 0x0000000085f00000, 0x0000000086000000|  0%| F|  |TAMS 0x0000000085f00000, 0x0000000085f00000| Untracked 
+|  64|0x0000000086000000, 0x0000000086000000, 0x0000000086100000|  0%| F|  |TAMS 0x0000000086000000, 0x0000000086000000| Untracked 
+|  65|0x0000000086100000, 0x0000000086100000, 0x0000000086200000|  0%| F|  |TAMS 0x0000000086100000, 0x0000000086100000| Untracked 
+|  66|0x0000000086200000, 0x0000000086200000, 0x0000000086300000|  0%| F|  |TAMS 0x0000000086200000, 0x0000000086200000| Untracked 
+|  67|0x0000000086300000, 0x0000000086300000, 0x0000000086400000|  0%| F|  |TAMS 0x0000000086300000, 0x0000000086300000| Untracked 
+|  68|0x0000000086400000, 0x0000000086400000, 0x0000000086500000|  0%| F|  |TAMS 0x0000000086400000, 0x0000000086400000| Untracked 
+|  69|0x0000000086500000, 0x0000000086500000, 0x0000000086600000|  0%| F|  |TAMS 0x0000000086500000, 0x0000000086500000| Untracked 
+|  70|0x0000000086600000, 0x0000000086600000, 0x0000000086700000|  0%| F|  |TAMS 0x0000000086600000, 0x0000000086600000| Untracked 
+|  71|0x0000000086700000, 0x0000000086700000, 0x0000000086800000|  0%| F|  |TAMS 0x0000000086700000, 0x0000000086700000| Untracked 
+|  72|0x0000000086800000, 0x0000000086800000, 0x0000000086900000|  0%| F|  |TAMS 0x0000000086800000, 0x0000000086800000| Untracked 
+|  73|0x0000000086900000, 0x0000000086900000, 0x0000000086a00000|  0%| F|  |TAMS 0x0000000086900000, 0x0000000086900000| Untracked 
+|  74|0x0000000086a00000, 0x0000000086a00000, 0x0000000086b00000|  0%| F|  |TAMS 0x0000000086a00000, 0x0000000086a00000| Untracked 
+|  75|0x0000000086b00000, 0x0000000086b00000, 0x0000000086c00000|  0%| F|  |TAMS 0x0000000086b00000, 0x0000000086b00000| Untracked 
+|  76|0x0000000086c00000, 0x0000000086c00000, 0x0000000086d00000|  0%| F|  |TAMS 0x0000000086c00000, 0x0000000086c00000| Untracked 
+|  77|0x0000000086d00000, 0x0000000086d00000, 0x0000000086e00000|  0%| F|  |TAMS 0x0000000086d00000, 0x0000000086d00000| Untracked 
+|  78|0x0000000086e00000, 0x0000000086e00000, 0x0000000086f00000|  0%| F|  |TAMS 0x0000000086e00000, 0x0000000086e00000| Untracked 
+|  79|0x0000000086f00000, 0x0000000086f00000, 0x0000000087000000|  0%| F|  |TAMS 0x0000000086f00000, 0x0000000086f00000| Untracked 
+|  80|0x0000000087000000, 0x0000000087000000, 0x0000000087100000|  0%| F|  |TAMS 0x0000000087000000, 0x0000000087000000| Untracked 
+|  81|0x0000000087100000, 0x0000000087100000, 0x0000000087200000|  0%| F|  |TAMS 0x0000000087100000, 0x0000000087100000| Untracked 
+|  82|0x0000000087200000, 0x0000000087200000, 0x0000000087300000|  0%| F|  |TAMS 0x0000000087200000, 0x0000000087200000| Untracked 
+|  83|0x0000000087300000, 0x0000000087300000, 0x0000000087400000|  0%| F|  |TAMS 0x0000000087300000, 0x0000000087300000| Untracked 
+|  84|0x0000000087400000, 0x0000000087400000, 0x0000000087500000|  0%| F|  |TAMS 0x0000000087400000, 0x0000000087400000| Untracked 
+|  85|0x0000000087500000, 0x0000000087500000, 0x0000000087600000|  0%| F|  |TAMS 0x0000000087500000, 0x0000000087500000| Untracked 
+|  86|0x0000000087600000, 0x0000000087600000, 0x0000000087700000|  0%| F|  |TAMS 0x0000000087600000, 0x0000000087600000| Untracked 
+|  87|0x0000000087700000, 0x0000000087700000, 0x0000000087800000|  0%| F|  |TAMS 0x0000000087700000, 0x0000000087700000| Untracked 
+|  88|0x0000000087800000, 0x0000000087800000, 0x0000000087900000|  0%| F|  |TAMS 0x0000000087800000, 0x0000000087800000| Untracked 
+|  89|0x0000000087900000, 0x0000000087900000, 0x0000000087a00000|  0%| F|  |TAMS 0x0000000087900000, 0x0000000087900000| Untracked 
+|  90|0x0000000087a00000, 0x0000000087a00000, 0x0000000087b00000|  0%| F|  |TAMS 0x0000000087a00000, 0x0000000087a00000| Untracked 
+|  91|0x0000000087b00000, 0x0000000087b00000, 0x0000000087c00000|  0%| F|  |TAMS 0x0000000087b00000, 0x0000000087b00000| Untracked 
+|  92|0x0000000087c00000, 0x0000000087c00000, 0x0000000087d00000|  0%| F|  |TAMS 0x0000000087c00000, 0x0000000087c00000| Untracked 
+|  93|0x0000000087d00000, 0x0000000087d00000, 0x0000000087e00000|  0%| F|  |TAMS 0x0000000087d00000, 0x0000000087d00000| Untracked 
+|  94|0x0000000087e00000, 0x0000000087e00000, 0x0000000087f00000|  0%| F|  |TAMS 0x0000000087e00000, 0x0000000087e00000| Untracked 
+|  95|0x0000000087f00000, 0x0000000087f00000, 0x0000000088000000|  0%| F|  |TAMS 0x0000000087f00000, 0x0000000087f00000| Untracked 
+|  96|0x0000000088000000, 0x0000000088000000, 0x0000000088100000|  0%| F|  |TAMS 0x0000000088000000, 0x0000000088000000| Untracked 
+|  97|0x0000000088100000, 0x0000000088100000, 0x0000000088200000|  0%| F|  |TAMS 0x0000000088100000, 0x0000000088100000| Untracked 
+|  98|0x0000000088200000, 0x0000000088200000, 0x0000000088300000|  0%| F|  |TAMS 0x0000000088200000, 0x0000000088200000| Untracked 
+|  99|0x0000000088300000, 0x0000000088300000, 0x0000000088400000|  0%| F|  |TAMS 0x0000000088300000, 0x0000000088300000| Untracked 
+| 100|0x0000000088400000, 0x0000000088400000, 0x0000000088500000|  0%| F|  |TAMS 0x0000000088400000, 0x0000000088400000| Untracked 
+| 101|0x0000000088500000, 0x0000000088500000, 0x0000000088600000|  0%| F|  |TAMS 0x0000000088500000, 0x0000000088500000| Untracked 
+| 102|0x0000000088600000, 0x0000000088600000, 0x0000000088700000|  0%| F|  |TAMS 0x0000000088600000, 0x0000000088600000| Untracked 
+| 103|0x0000000088700000, 0x0000000088700000, 0x0000000088800000|  0%| F|  |TAMS 0x0000000088700000, 0x0000000088700000| Untracked 
+| 104|0x0000000088800000, 0x0000000088800000, 0x0000000088900000|  0%| F|  |TAMS 0x0000000088800000, 0x0000000088800000| Untracked 
+| 105|0x0000000088900000, 0x0000000088900000, 0x0000000088a00000|  0%| F|  |TAMS 0x0000000088900000, 0x0000000088900000| Untracked 
+| 106|0x0000000088a00000, 0x0000000088a00000, 0x0000000088b00000|  0%| F|  |TAMS 0x0000000088a00000, 0x0000000088a00000| Untracked 
+| 107|0x0000000088b00000, 0x0000000088b00000, 0x0000000088c00000|  0%| F|  |TAMS 0x0000000088b00000, 0x0000000088b00000| Untracked 
+| 108|0x0000000088c00000, 0x0000000088c00000, 0x0000000088d00000|  0%| F|  |TAMS 0x0000000088c00000, 0x0000000088c00000| Untracked 
+| 109|0x0000000088d00000, 0x0000000088d00000, 0x0000000088e00000|  0%| F|  |TAMS 0x0000000088d00000, 0x0000000088d00000| Untracked 
+| 110|0x0000000088e00000, 0x0000000088e00000, 0x0000000088f00000|  0%| F|  |TAMS 0x0000000088e00000, 0x0000000088e00000| Untracked 
+| 111|0x0000000088f00000, 0x0000000088f00000, 0x0000000089000000|  0%| F|  |TAMS 0x0000000088f00000, 0x0000000088f00000| Untracked 
+| 112|0x0000000089000000, 0x0000000089000000, 0x0000000089100000|  0%| F|  |TAMS 0x0000000089000000, 0x0000000089000000| Untracked 
+| 113|0x0000000089100000, 0x0000000089100000, 0x0000000089200000|  0%| F|  |TAMS 0x0000000089100000, 0x0000000089100000| Untracked 
+| 114|0x0000000089200000, 0x0000000089200000, 0x0000000089300000|  0%| F|  |TAMS 0x0000000089200000, 0x0000000089200000| Untracked 
+| 115|0x0000000089300000, 0x0000000089300000, 0x0000000089400000|  0%| F|  |TAMS 0x0000000089300000, 0x0000000089300000| Untracked 
+| 116|0x0000000089400000, 0x0000000089400000, 0x0000000089500000|  0%| F|  |TAMS 0x0000000089400000, 0x0000000089400000| Untracked 
+| 117|0x0000000089500000, 0x0000000089500000, 0x0000000089600000|  0%| F|  |TAMS 0x0000000089500000, 0x0000000089500000| Untracked 
+| 118|0x0000000089600000, 0x0000000089600000, 0x0000000089700000|  0%| F|  |TAMS 0x0000000089600000, 0x0000000089600000| Untracked 
+| 119|0x0000000089700000, 0x00000000897ec098, 0x0000000089800000| 92%| E|  |TAMS 0x0000000089700000, 0x0000000089700000| Complete 
+| 120|0x0000000089800000, 0x0000000089900000, 0x0000000089900000|100%| E|CS|TAMS 0x0000000089800000, 0x0000000089800000| Complete 
+| 121|0x0000000089900000, 0x0000000089a00000, 0x0000000089a00000|100%| E|CS|TAMS 0x0000000089900000, 0x0000000089900000| Complete 
+| 122|0x0000000089a00000, 0x0000000089b00000, 0x0000000089b00000|100%| E|CS|TAMS 0x0000000089a00000, 0x0000000089a00000| Complete 
+| 123|0x0000000089b00000, 0x0000000089c00000, 0x0000000089c00000|100%| E|CS|TAMS 0x0000000089b00000, 0x0000000089b00000| Complete 
+| 124|0x0000000089c00000, 0x0000000089d00000, 0x0000000089d00000|100%| E|  |TAMS 0x0000000089c00000, 0x0000000089c00000| Complete 
+| 125|0x0000000089d00000, 0x0000000089e00000, 0x0000000089e00000|100%| E|CS|TAMS 0x0000000089d00000, 0x0000000089d00000| Complete 
+
+Card table byte_map: [0x000001d622bd0000,0x000001d622fc0000] _byte_map_base: 0x000001d6227c0000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x000001d60fe408a0, (CMBitMap*) 0x000001d60fe408e0
+ Prev Bits: [0x000001d6233b0000, 0x000001d625330000)
+ Next Bits: [0x000001d625330000, 0x000001d6272b0000)
+
+Polling page: 0x000001d60f5a0000
+
+Metaspace:
+
+Usage:
+  Non-class:      7.44 MB used.
+      Class:    736.82 KB used.
+       Both:      8.16 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       7.50 MB ( 12%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,     768.00 KB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       8.25 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  8.30 MB
+       Class:  15.14 MB
+        Both:  23.44 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: off
+MetaspaceReclaimPolicy: balanced
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - new_chunks_are_fully_committed: 0.
+ - uncommit_free_chunks: 1.
+ - use_allocation_guard: 0.
+ - handle_deallocations: 1.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 18.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 132.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 71.
+num_chunk_merges: 0.
+num_chunk_splits: 45.
+num_chunks_enlarged: 37.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120000Kb used=145Kb max_used=145Kb free=119854Kb
+ bounds [0x000001d61af80000, 0x000001d61b1f0000, 0x000001d6224b0000]
+CodeHeap 'profiled nmethods': size=120000Kb used=732Kb max_used=732Kb free=119267Kb
+ bounds [0x000001d6134b0000, 0x000001d613720000, 0x000001d61a9e0000]
+CodeHeap 'non-nmethods': size=5760Kb used=1116Kb max_used=1133Kb free=4643Kb
+ bounds [0x000001d61a9e0000, 0x000001d61ac50000, 0x000001d61af80000]
+ total_blobs=879 nmethods=483 adapters=309
+ compilation: enabled
+              stopped_count=0, restarted_count=0
+ full_count=0
+
+Compilation events (20 events):
+Event: 0.820 Thread 0x000001d62e049660 nmethod 475 0x000001d613561c90 code [0x000001d613561e40, 0x000001d6135621a8]
+Event: 0.821 Thread 0x000001d62e046d40 nmethod 448 0x000001d61afa2e90 code [0x000001d61afa3020, 0x000001d61afa3598]
+Event: 0.821 Thread 0x000001d62e046d40  455       4       jdk.internal.jimage.ImageStringsReader::unmaskedHashCode (166 bytes)
+Event: 0.821 Thread 0x000001d62e049660  477       3       java.util.LinkedHashMap::afterNodeInsertion (40 bytes)
+Event: 0.822 Thread 0x000001d62e049660 nmethod 477 0x000001d613562390 code [0x000001d613562540, 0x000001d613562738]
+Event: 0.822 Thread 0x000001d62e049660  478       3       java.io.InputStream::<init> (5 bytes)
+Event: 0.822 Thread 0x000001d62e049660 nmethod 478 0x000001d613562810 code [0x000001d6135629a0, 0x000001d613562af8]
+Event: 0.822 Thread 0x000001d62e049660  479  s    3       java.io.BufferedInputStream::read (49 bytes)
+Event: 0.822 Thread 0x000001d62e049660 nmethod 479 0x000001d613562b90 code [0x000001d613562d60, 0x000001d6135631d8]
+Event: 0.822 Thread 0x000001d62e049660  480       3       java.io.DataInputStream::readUTF (501 bytes)
+Event: 0.824 Thread 0x000001d62e049660 nmethod 480 0x000001d613563390 code [0x000001d6135637e0, 0x000001d6135657e8]
+Event: 0.825 Thread 0x000001d62e049660  485       3       java.lang.StringLatin1::compareTo (52 bytes)
+Event: 0.825 Thread 0x000001d62e046d40 nmethod 455 0x000001d61afa3810 code [0x000001d61afa39a0, 0x000001d61afa3b88]
+Event: 0.825 Thread 0x000001d62e046d40  476       4       java.lang.StringCoding::hasNegatives (25 bytes)
+Event: 0.825 Thread 0x000001d62e049660 nmethod 485 0x000001d613566390 code [0x000001d613566560, 0x000001d613566938]
+Event: 0.825 Thread 0x000001d62e049660  481       3       java.lang.StringLatin1::getChar (9 bytes)
+Event: 0.825 Thread 0x000001d62e049660 nmethod 481 0x000001d613566b10 code [0x000001d613566ca0, 0x000001d613566db8]
+Event: 0.825 Thread 0x000001d62e049660  482       3       java.lang.String::compareTo (9 bytes)
+Event: 0.825 Thread 0x000001d62e049660 nmethod 482 0x000001d613566e90 code [0x000001d613567040, 0x000001d613567268]
+Event: 0.825 Thread 0x000001d62e049660  483       3       java.lang.String::compareTo (63 bytes)
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (5 events):
+Event: 0.019 Loaded shared library C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\java.dll
+Event: 0.395 Loaded shared library C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\net.dll
+Event: 0.399 Loaded shared library C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\nio.dll
+Event: 0.416 Loaded shared library C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\zip.dll
+Event: 0.639 Loaded shared library C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\jimage.dll
+
+Deoptimization events (20 events):
+Event: 0.658 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d61af8dbd0 sp=0x000000507e1fa260
+Event: 0.658 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa369a3 sp=0x000000507e1fa200 mode 2
+Event: 0.720 Thread 0x000001d60fde5210 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001d61af8dbd0 relative=0x00000000000004f0
+Event: 0.720 Thread 0x000001d60fde5210 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001d61af8dbd0 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 253 c2
+Event: 0.720 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d61af8dbd0 sp=0x000000507e1fbb50
+Event: 0.720 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa369a3 sp=0x000000507e1fbaf0 mode 2
+Event: 0.720 Thread 0x000001d60fde5210 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001d61af8dbd0 relative=0x00000000000004f0
+Event: 0.720 Thread 0x000001d60fde5210 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001d61af8dbd0 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 253 c2
+Event: 0.720 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d61af8dbd0 sp=0x000000507e1fbbb0
+Event: 0.720 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa369a3 sp=0x000000507e1fbb50 mode 2
+Event: 0.723 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d6134ff1fc sp=0x000000507e1fb5f0
+Event: 0.734 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa37143 sp=0x000000507e1faaa0 mode 0
+Event: 0.734 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d6134fabe8 sp=0x000000507e1fb640
+Event: 0.734 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa37143 sp=0x000000507e1faad0 mode 0
+Event: 0.802 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d613504de5 sp=0x000000507e1fb530
+Event: 0.803 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa37143 sp=0x000000507e1fa980 mode 0
+Event: 0.821 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d6134f95d6 sp=0x000000507e1fc130
+Event: 0.821 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa37143 sp=0x000000507e1fb5b8 mode 0
+Event: 0.821 Thread 0x000001d60fde5210 DEOPT PACKING pc=0x000001d6134f95d6 sp=0x000000507e1fc130
+Event: 0.821 Thread 0x000001d60fde5210 DEOPT UNPACKING pc=0x000001d61aa37143 sp=0x000000507e1fb5b8 mode 0
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (2 events):
+Event: 0.336 Thread 0x000001d60fde5210 Exception <a 'java/lang/NoSuchMethodError'{0x0000000089c375f8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000089c375f8) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.696 Thread 0x000001d60fde5210 Exception <a 'java/lang/NoSuchMethodError'{0x0000000089802830}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000089802830) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+
+VM Operations (6 events):
+Event: 0.344 Executing VM operation: HandshakeAllThreads
+Event: 0.344 Executing VM operation: HandshakeAllThreads done
+Event: 0.665 Executing VM operation: HandshakeAllThreads
+Event: 0.665 Executing VM operation: HandshakeAllThreads done
+Event: 0.699 Executing VM operation: HandshakeAllThreads
+Event: 0.699 Executing VM operation: HandshakeAllThreads done
+
+Events (20 events):
+Event: 0.768 loading class java/lang/ThreadLocal$SuppliedThreadLocal
+Event: 0.768 loading class java/lang/ThreadLocal$SuppliedThreadLocal done
+Event: 0.770 loading class java/lang/CloneNotSupportedException
+Event: 0.770 loading class java/lang/CloneNotSupportedException done
+Event: 0.771 loading class java/util/RegularEnumSet$EnumSetIterator
+Event: 0.771 loading class java/util/RegularEnumSet$EnumSetIterator done
+Event: 0.772 loading class java/text/DateFormat
+Event: 0.773 loading class java/text/Format
+Event: 0.773 loading class java/text/Format done
+Event: 0.773 loading class java/text/DateFormat done
+Event: 0.773 loading class java/text/SimpleDateFormat
+Event: 0.774 loading class java/text/SimpleDateFormat done
+Event: 0.791 loading class java/net/MalformedURLException
+Event: 0.791 loading class java/net/MalformedURLException done
+Event: 0.791 loading class java/net/URISyntaxException
+Event: 0.791 loading class java/net/URISyntaxException done
+Event: 0.805 loading class java/util/concurrent/atomic/AtomicReference
+Event: 0.806 loading class java/util/concurrent/atomic/AtomicReference done
+Event: 0.809 loading class java/io/DataInputStream
+Event: 0.810 loading class java/io/DataInputStream done
+
+
+Dynamic libraries:
+0x00007ff677500000 - 0x00007ff67750e000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\javaw.exe
+0x00007fffe9db0000 - 0x00007fffe9fa8000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007fffe95a0000 - 0x00007fffe9662000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007fffe7870000 - 0x00007fffe7b66000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007fffe7450000 - 0x00007fffe7550000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007fffbb2c0000 - 0x00007fffbb2db000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\VCRUNTIME140.dll
+0x00007fffbb230000 - 0x00007fffbb247000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\jli.dll
+0x00007fffe9bd0000 - 0x00007fffe9d6d000 	C:\WINDOWS\System32\USER32.dll
+0x00007fffe76e0000 - 0x00007fffe7702000 	C:\WINDOWS\System32\win32u.dll
+0x00007fffd37e0000 - 0x00007fffd3a7a000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.5794_none_60bcd33171f2783c\COMCTL32.dll
+0x00007fffe81b0000 - 0x00007fffe81db000 	C:\WINDOWS\System32\GDI32.dll
+0x00007fffe7cc0000 - 0x00007fffe7dda000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007fffe96f0000 - 0x00007fffe978e000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007fffe7b70000 - 0x00007fffe7c0d000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007fffe98b0000 - 0x00007fffe98df000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007fffc5ac0000 - 0x00007fffc5acc000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\vcruntime140_1.dll
+0x00007fffbb070000 - 0x00007fffbb0fd000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\msvcp140.dll
+0x00007fff590d0000 - 0x00007fff59d32000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\server\jvm.dll
+0x00007fffe7f70000 - 0x00007fffe801f000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007fffe9810000 - 0x00007fffe98af000 	C:\WINDOWS\System32\sechost.dll
+0x00007fffe8080000 - 0x00007fffe81a3000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007fffe76b0000 - 0x00007fffe76d7000 	C:\WINDOWS\System32\bcrypt.dll
+0x00007fffe72b0000 - 0x00007fffe72fb000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007fffda530000 - 0x00007fffda557000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007fffe2c70000 - 0x00007fffe2c7a000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007fffc62d0000 - 0x00007fffc62d9000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007fffe9670000 - 0x00007fffe96db000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007fffe7290000 - 0x00007fffe72a2000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007fffe5300000 - 0x00007fffe5312000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007fffe0c10000 - 0x00007fffe0c1a000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\jimage.dll
+0x00007fffe4b70000 - 0x00007fffe4d71000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007fffcf130000 - 0x00007fffcf164000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007fffe7550000 - 0x00007fffe75d2000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007fffbb320000 - 0x00007fffbb345000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\java.dll
+0x00007fffbb290000 - 0x00007fffbb2a8000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\zip.dll
+0x00007fffe8e30000 - 0x00007fffe959e000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007fffe5490000 - 0x00007fffe5c33000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007fffe81e0000 - 0x00007fffe8533000 	C:\WINDOWS\System32\combase.dll
+0x00007fffe6cd0000 - 0x00007fffe6cfb000 	C:\WINDOWS\SYSTEM32\Wldp.dll
+0x00007fffe8d60000 - 0x00007fffe8e2d000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007fffe8cb0000 - 0x00007fffe8d5d000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007fffe8020000 - 0x00007fffe8075000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007fffe7380000 - 0x00007fffe73a5000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007fffbafc0000 - 0x00007fffbafd9000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\net.dll
+0x00007fffddd40000 - 0x00007fffdde4a000 	C:\WINDOWS\SYSTEM32\WINHTTP.dll
+0x00007fffe6ab0000 - 0x00007fffe6b1c000 	C:\WINDOWS\system32\mswsock.dll
+0x00007fffbac70000 - 0x00007fffbac86000 	C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\nio.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.5794_none_60bcd33171f2783c;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143\jre\bin\server
+
+VM Arguments:
+jvm_args: -XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-modules=ALL-SYSTEM --add-exports=java.base/jdk.internal.ref=ALL-UNNAMED --add-exports=java.base/java.lang=ALL-UNNAMED --add-exports=java.xml/com.sun.org.apache.xpath.internal=ALL-UNNAMED --add-exports=java.xml/com.sun.org.apache.xpath.internal.objects=ALL-UNNAMED --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/sun.java2d=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -XX:+ShowCodeDetailsInExceptionMessages 
+java_command: repast.simphony.runtime.RepastMain C:\Users\Boss\eclipse-workspace\superMarketSimulation/superMarketSimulation.rs
+java_class_path (initial): C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.codehaus.groovy_3.0.21.v202403311524-e2403\lib\groovy-3.0.21-indy.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.codehaus.groovy_3.0.21.v202403311524-e2403\lib\groovy-test-3.0.21-indy.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\org.codehaus.groovy_3.0.21.v202403311524-e2403\lib\ivy-2.5.2.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\bin;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\saf.core.runtime.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\commons-logging-1.1.2.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\javassist-3.17.1-GA.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\jpf.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\jpf-boot.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\log4j-1.2-api-2.17.2.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\log4j-api-2.17.2.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\log4j-core-2.17.2.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\xpp3_min-1.1.4c.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\xstream-1.4.19.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\xmlpull-1.1.3.1.jar;C:\Users\Boss\RepastSimphony-2.11.0\eclipse\plugins\repast.simphony.runtime_2.11.0\lib\commons-cli-1.3.1.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+     bool IgnoreUnrecognizedVMOptions              = true                                      {product} {command line}
+   size_t InitialHeapSize                          = 132120576                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2113929216                                {product} {ergonomic}
+   size_t MaxNewSize                               = 1267728384                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool ShowCodeDetailsInExceptionMessages       = true                                   {manageable} {command line}
+   size_t SoftMaxHeapSize                          = 2113929216                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+PATH=C:/Users/Boss/RepastSimphony-2.11.0/eclipse//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143/jre/bin/server;C:/Users/Boss/RepastSimphony-2.11.0/eclipse//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143/jre/bin;C:\Program Files\Microsoft\jdk-11.0.16.101-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Program Files (x86)\Microchip\MPLAB C32 Suite\bin;C:\Program Files\Git\cmd;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\Users\Boss\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Boss\AppData\Local\Programs\Python\Python312\;C:\Users\Boss\anaconda3;C:\Users\Boss\anaconda3\Library\mingw-w64\bin;C:\Users\Boss\anaconda3\Library\usr\bin;C:\Users\Boss\anaconda3\Library\bin;C:\Users\Boss\anaconda3\Scripts;C:\Users\Boss\AppData\Local\Microsoft\WindowsApps;C:\Users\Boss\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Boss\AppData\Local\GitHubDesktop\bin;C:\Users\Boss\.dotnet\tools;C:\Users\Boss\RepastSimphony-2.11.0;
+USERNAME=Boss
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 165 Stepping 2, GenuineIntel
+TMP=C:\Users\Boss\AppData\Local\Temp
+TEMP=C:\Users\Boss\AppData\Local\Temp
+
+
+
+Periodic native trim disabled
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5794)
+OS uptime: 0 days 14:01 hours
+Hyper-V role detected
+
+CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 165 stepping 2 microcode 0xf6, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv
+Processor Information for all 8 processors :
+  Max Mhz: 2496, Current Mhz: 2396, Mhz Limit: 2496
+
+Memory: 4k page, system-wide physical 8059M (528M free)
+TotalPageFile size 32635M (AvailPageFile size 6M)
+current process WorkingSet (physical memory assigned to process): 44M, peak: 44M
+current process commit charge ("private bytes"): 208M, peak: 208M
+
+vm_info: OpenJDK 64-Bit Server VM (17.0.10+7) for windows-amd64 JRE (17.0.10+7), built on Jan 16 2024 23:25:11 by "admin" with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.
